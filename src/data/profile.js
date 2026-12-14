@@ -25,7 +25,7 @@ export const profile = {
   education: { degree: "B.Tech, Computer Science and Engineering", school: "SRM Institute of Science and Technology, Kattankulathur" },
 
   // Big hero headline (two lines)
-  headline: ["Builds", "at 2 AM."],
+  headline: ["Shubh", "Kashyap."],
 
   // The rotating line under the hero
   rotating: ["Co-founder @ EvoDoc", "B.Tech CSE @ SRMIST", "Top 4 @ HackTrax 2.0", "Full-stack · Web3 · AI"],
@@ -115,6 +115,14 @@ export const profile = {
       kind: "event",
       detail: "The institute round of the Ministry of Education's national hackathon.",
     },
+  ],
+
+  // The four numbers above the hackathon cards
+  hackathonStats: [
+    { value: "4", label: "hackathons so far" },
+    { value: "Top 4", label: "best finish, HackTrax 2.0" },
+    { value: "600", label: "teams in the biggest field" },
+    { value: "100+", label: "teams at the one I ran" },
   ],
 
   // Each project gets its own page at /projects/<slug>.

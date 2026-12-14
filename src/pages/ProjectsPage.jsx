@@ -3,6 +3,7 @@ import { profile } from "../data/profile.js";
 import { Link } from "../lib/router.jsx";
 import { addressOf, projects } from "../lib/projects.js";
 import ProjectMedia from "../components/ProjectMedia.jsx";
+import MoreBuilds from "../components/MoreBuilds.jsx";
 
 function ProjectCard({ p }) {
   const [hover, setHover] = useState(false);
@@ -51,11 +52,12 @@ export default function ProjectsPage() {
         </Link>
         <header className="pl-head">
           <h1>All projects.</h1>
-          <p>{projects.length} things I've built, each with a demo and the story behind it.</p>
+          <p>{projects.length} featured builds with the story behind each, plus smaller ones below. Everything is on GitHub.</p>
         </header>
         <ul className="pcards">
           {projects.map((p) => <ProjectCard key={p.slug} p={p} />)}
         </ul>
+        <MoreBuilds title="Also built" />
       </div>
     </div>
   );

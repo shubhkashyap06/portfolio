@@ -2,7 +2,7 @@ import { profile } from "../data/profile.js";
 import { goSection, Link } from "../lib/router.jsx";
 import "./scene/shubh-footer.js"; // defines <shubh-footer>
 
-const LINKS = { journey: "Journey", work: "Work", skills: "Toolbox", contact: "Contact" };
+const LINKS = { journey: "Journey", ride: "3D ride", hackathons: "Hackathons", work: "Work", skills: "Toolbox", contact: "Contact" };
 
 export default function Footer() {
   return (

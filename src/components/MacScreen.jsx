@@ -4,6 +4,7 @@ import { prefersReducedMotion, useClock, useScrollProgress } from "../hooks";
 import { Link } from "../lib/router.jsx";
 import { addressOf, initialsOf, primaryLink, projects } from "../lib/projects.js";
 import ProjectMedia from "./ProjectMedia.jsx";
+import MoreBuilds from "./MoreBuilds.jsx";
 import SplitHeading from "./SplitHeading.jsx";
 
 const CYCLE_MS = 7000;
@@ -61,7 +62,7 @@ export default function MacScreen() {
         <div className="sec-head">
           <SplitHeading text="Selected work." />
           <p>
-            Pick a project from the dock to preview it. Each one has its own page with a demo and the story behind it.{" "}
+            My three best builds. Pick one from the dock to preview it; each has its own page with the story behind it.{" "}
             <Link to="/projects" className="inline-link">See all projects</Link>
           </p>
         </div>
@@ -153,6 +154,7 @@ export default function MacScreen() {
             </button>
           ))}
         </div>
+        <MoreBuilds />
       </div>
     </section>
   );

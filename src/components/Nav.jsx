@@ -5,6 +5,8 @@ import { goSection, navigate } from "../lib/router.jsx";
 
 const LINKS = [
   ["journey", "Journey"],
+  ["ride", "3D ride"],
+  ["hackathons", "Hackathons"],
   ["work", "Work"],
   ["skills", "Toolbox"],
   ["contact", "Contact"],

@@ -68,7 +68,8 @@ export default function Hero({ ready, onAsk }) {
   // and the layers separate as you scroll away.
   useEffect(() => {
     const el = heroRef.current;
-    if (!el || prefersReducedMotion()) return;
+    // Touch screens skip the spotlight loop: it repaints a large masked layer every frame.
+    if (!el || prefersReducedMotion() || !window.matchMedia("(pointer: fine)").matches) return;
     let tx = 0.5, ty = 0.4, x = 0.5, y = 0.4, lastMove = 0, id, visible = true;
     const onMove = (e) => {
       const r = el.getBoundingClientRect();

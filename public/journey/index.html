@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>The Journey — a ride through my story</title>
+<title>The Journey — Shubh Kashyap, a ride through my story</title>
+<meta name="description" content="A 3D mountain-road ride through Shubh Kashyap's story: 8th class, JEE, SRM, hackathons, EvoDoc and what's next.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Noto+Sans+Devanagari:wght@600;800&display=swap" rel="stylesheet">
@@ -115,6 +117,7 @@
     .sheet{padding:14px 18px} .sheet h2{font-size:28px} .sheet p{font-size:14px;margin-bottom:10px}
   }
   @media (max-height:400px){ #desc{display:none} }
+  body.embedded #portfolioLink{display:none}
 </style>
 </head>
 <body class="intro">
@@ -133,7 +136,7 @@
   <div id="right">
     <div class="row">
       <button class="btn quiet" id="storyBtn">Read the story</button>
-      <a class="btn quiet" id="portfolioLink" href="#" target="_blank" rel="noopener">Portfolio</a>
+      <a class="btn quiet" id="portfolioLink" href="../" target="_top">← Portfolio</a>
     </div>
     <div class="row">
       <button class="btn" id="modeBtn">Drive myself</button>
@@ -153,7 +156,7 @@
   <div class="sheet">
     <div class="signstrip">यात्रा</div>
     <h2 id="startTitle">The Journey</h2>
-    <p id="startLead">From my first line of code in 8th class to founding Evodoc and starting again. The road climbs when things went well and drops when they didn't.</p>
+    <p id="startLead">From my first line of code in 8th class to co-founding EvoDoc and starting again. The road climbs when things went well and drops when they didn't.</p>
     <div class="row">
       <button class="btn primary" id="goAuto">Start the ride</button>
       <button class="btn" id="goDrive">Drive myself</button>
@@ -194,15 +197,17 @@
    ===================================================================== */
 const CONFIG = {
   name: "Shubh Kashyap",
-  role: "a software engineer, founder and former CTO of Evodoc",
-  email: "you@example.com",
-  links: { portfolio: "#", github: "#", linkedin: "#", resume: "#" },
-  // One board per hackathon, along the SRM campus stretch. result: "Winner" or "Participated"
+  role: "a B.Tech CSE student at SRM and co-founder of EvoDoc",
+  email: "kashyapshubh61@gmail.com",
+  // portfolio: the main site (one folder up). Leave resume empty to hide that button.
+  links: { portfolio: "../", github: "https://github.com/shubhkashyap06", linkedin: "https://www.linkedin.com/in/shubhk340/", resume: "" },
+  // One board per hackathon, in date order, along the SRM campus stretch (up to 11).
+  // result is printed on the board. podium: true adds a gold trophy and a yellow board.
   hackathons: [
-    { name: "Hackathon 1", result: "Participated", note: "What you built" },
-    { name: "Hackathon 2", result: "Winner",       note: "What you built" },
-    { name: "Hackathon 3", result: "Participated", note: "What you built" },
-    { name: "Hackathon 4", result: "Winner",       note: "What you built" },
+    { name: "SIH Internal",   result: "Participant",   podium: false, note: "Smart India Hackathon, institute round, Sep 2025" },
+    { name: "Heisen Hack",    result: "Top 20 of 600", podium: true,  note: "AI gym instructor with MediaPipe and OpenCV, Oct 2025" },
+    { name: "Confluence 1.0", result: "Organiser",     podium: false, note: "Co-organised and mentored, 100+ teams, Dec 2025" },
+    { name: "HackTrax 2.0",   result: "Top 4",         podium: true,  note: "Rank 4, Alexa Developers SRM, Mar 2026" },
   ],
   rider: { skin:"#A86F48", hair:"#16110e", jacket:"#1F1F22", pants:"#CDBFA3", helmet:"#EDE6D6", stripe:"#7D1D2A" },
   bike:  { tank:"#7D1D2A", pinstripe:"#D9B45A" },
@@ -212,12 +217,12 @@ const CONFIG = {
 const STATIONS = [
   { x:14,  short:"8th",    hi:"शुरुआत",      en:"8TH CLASS",     title:"8th Class",     desc:"Wrote my first line of code in 8th class. The road starts here." },
   { x:112, short:"JEE",    hi:"जेईई",         en:"JEE",           title:"JEE",           desc:"Months of JEE preparation. The first long, steep climb." },
-  { x:226, short:"SRM",    hi:"एसआरएम",       en:"SRM",           title:"SRM",           desc:"Got admission to SRM, Kattankulathur. New campus, new people, a faster bike." },
-  { x:254, short:"Hack",   hi:"हैकाथॉन घाट",   en:"HACKATHON GHAT",title:"Hackathon Ghat",desc:"Hackathon after hackathon across campus. Some wins, plenty of lessons. Each hill ahead is one of them." },
-  { x:572, short:"Evodoc", hi:"एवोडॉक",       en:"EVODOC",        title:"Evodoc",        desc:"Founded Evodoc and served as CTO. The highest point of the road so far." },
-  { x:612, short:"Fall",   hi:"ढलान",         en:"THE FALL",      title:"The Fall",      desc:"Evodoc shut down. The steepest drop of the journey, and the one I learned the most from." },
-  { x:752, short:"Pit",    hi:"पिट स्टॉप",     en:"PIT STOP",      title:"Pit Stop",      desc:"Learning, rebuilding and upgrading the engine before the next climb." },
-  { x:962, short:"Next",   hi:"अगला स्टेशन",   en:"NEXT STATION",  title:"Next Station",  desc:"Looking for new opportunities. Want to ride together?" },
+  { x:226, short:"SRM",    hi:"एसआरएम",       en:"SRM",           title:"SRM",           desc:"Got into SRM, Kattankulathur for B.Tech CSE. New campus, new people, a faster bike." },
+  { x:254, short:"Hack",   hi:"हैकाथॉन घाट",   en:"HACKATHON GHAT",title:"Hackathon Ghat",desc:"SIH, Heisen Hack, Confluence 1.0 and HackTrax 2.0. Two top finishes, one I ran myself. Each hill ahead is one of them." },
+  { x:572, short:"EvoDoc", hi:"एवोडॉक",       en:"EVODOC",        title:"EvoDoc",        desc:"Co-founded EvoDoc as CTO and got pre-incubated at SRM BioNEST. The highest point of the road so far." },
+  { x:612, short:"Fall",   hi:"ढलान",         en:"THE FALL",      title:"The Fall",      desc:"EvoDoc wound down. The steepest drop of the journey, and the one I learned the most from." },
+  { x:752, short:"Pit",    hi:"पिट स्टॉप",     en:"PIT STOP",      title:"Pit Stop",      desc:"Gen AI internship with AWS Academy, then Killswitch, PanelKit and TaskOrbit. Upgrading the engine before the next climb." },
+  { x:962, short:"Next",   hi:"अगला स्टेशन",   en:"NEXT STATION",  title:"Next Station",  desc:"Open to internships, hackathon teams and open-source work. Want to ride together?" },
 ];
 const HPEAKS = [300,340,380,420,280,320,360,400,440,290,330];
 const HACKS = CONFIG.hackathons.slice(0, HPEAKS.length).map(h=>({...h}));
@@ -768,7 +773,7 @@ function buildTextured(){
     return c;
   };
   STATIONS.forEach(st=> board(st.x,7.8,st.hi,st.en,`समुद्र तल से ऊंचाई  ·  HEIGHT ABOVE MSL ${altOf(st.x)} m`));
-  HACKS.forEach(hk=>{ const win=/win/i.test(hk.result); const c=board(hk.x,7.8,'हैकाथॉन',hk.name.toUpperCase(),win?'WINNER':'PARTICIPATED',win?'#F2C200':'#F4F1EA',3.8,1.9,1.9);
+  HACKS.forEach(hk=>{ const win=!!hk.podium; const c=board(hk.x,7.8,'हैकाथॉन',hk.name.toUpperCase(),String(hk.result).toUpperCase(),win?'#F2C200':'#F4F1EA',3.8,1.9,1.9);
     const top=add(c,[0,1.0,0]);
     if(win){ const gold=hex('#D9A520'); cyl(gW,top,add(top,[0,0.25,0]),0.12,0.12,8,gold); cyl(gW,add(top,[0,0.25,0]),add(top,[0,0.75,0]),0.06,0.36,10,gold); cyl(gW,add(top,[0,0.75,0]),add(top,[0,0.78,0]),0.36,0.36,10,gold); }
     else { cyl(gW,top,add(top,[0,1.2,0]),0.03,0.03,5,C.black); gW.tri(add(top,[0,1.2,0]),add(top,[0,0.85,0]),add(top,add(mul(RF(hk.x).F,0.75),[0,1.0,0])),hex('#C8442F'),0,'up'); }
@@ -946,8 +951,11 @@ function resize(){
 addEventListener('resize', resize);
 
 /* ---------- loop ---------- */
-let last=performance.now(), acc=0;
+let last=performance.now(), acc=0, looping=false, built=false, extPaused=false;
+function shouldRun(){ return built && !extPaused && !document.hidden; }
+function kick(){ if(looping || !shouldRun()) return; looping=true; requestAnimationFrame(t=>{ last=t; frameLoop(t); }); }
 function frameLoop(now){
+  if(!shouldRun()){ looping=false; return; }
   const dt=Math.min(0.05,(now-last)/1000); last=now; state.t+=dt;
   if(state.started){
     acc+=dt; const step=1/120;
@@ -997,7 +1005,7 @@ function openStory(){
   const ol=$('storyList'); ol.innerHTML='';
   STATIONS.forEach(s=>{
     const li=document.createElement('li');
-    const hk = s.short==='Hack' ? `<ul class="hk">${HACKS.map(h=>`<li>${/win/i.test(h.result)?'Winner':'Participated'}: <b>${h.name}</b>${h.note?`, ${h.note}`:''}</li>`).join('')}</ul>` : '';
+    const hk = s.short==='Hack' ? `<ul class="hk">${HACKS.map(h=>`<li>${h.result}: <b>${h.name}</b>${h.note?`, ${h.note}`:''}</li>`).join('')}</ul>` : '';
     li.innerHTML=`<div class="alt">${altOf(s.x)}<br>m</div><div><h3>${s.title}</h3><p>${s.desc}</p>${hk}</div>`;
     const b=document.createElement('button'); b.className='btn go'; b.textContent='Ride from here';
     b.onclick=()=>{ $('story').classList.remove('show'); placeRide(Math.max(4,s.x-8)); state.started=true; document.body.classList.remove('intro'); state.endShown = s.x>980; };
@@ -1006,14 +1014,24 @@ function openStory(){
   $('story').classList.add('show');
 }
 
+/* ---------- embedding: the portfolio page pauses us while we're off-screen ---------- */
+const EMBEDDED = window.self !== window.top;
+if(EMBEDDED) document.body.classList.add('embedded');
+addEventListener('message', e=>{
+  if(e.origin!==location.origin) return;
+  if(e.data==='journey:pause'){ extPaused=true; }
+  else if(e.data==='journey:resume'){ extPaused=false; kick(); }
+});
+document.addEventListener('visibilitychange', kick);
+
 /* ---------- boot ---------- */
 (function boot(){
   $('startTitle').textContent = `${CONFIG.name}'s journey`;
   $('howto').textContent = isTouch ? 'Use the GAS and BRAKE pedals. Turn your phone sideways for the widest view.' : 'Keyboard: → or D for gas, ← or A to brake. R restarts.';
   $('portfolioLink').href = CONFIG.links.portfolio;
-  $('endLead').textContent = `I'm ${CONFIG.name}, ${CONFIG.role}. I'm looking for my next role and would love to hear from you.`;
+  $('endLead').textContent = `I'm ${CONFIG.name}, ${CONFIG.role}. I'm looking for internships and a team to build with, and would love to hear from you.`;
   const L=CONFIG.links, el=$('endLinks');
-  [['Email me',`mailto:${CONFIG.email}`,true],['LinkedIn',L.linkedin],['GitHub',L.github],['Resume',L.resume]].forEach(([t,href,primary])=>{
+  [['Email me',`mailto:${CONFIG.email}`,true],['LinkedIn',L.linkedin],['GitHub',L.github],['Resume',L.resume]].filter(([,href])=>href && href!=='#').forEach(([t,href,primary])=>{
     const a=document.createElement('a'); a.className='btn'+(primary?' primary':''); a.textContent=t; a.href=href; if(!href.startsWith('mailto')){a.target='_blank';a.rel='noopener';} el.appendChild(a); });
   $('endEmail').textContent = `Email: ${CONFIG.email}`;
   setQuality(state.q); restart();
@@ -1027,7 +1045,7 @@ function openStory(){
     meshes.shadow=gl.createBuffer(); shadowT=shadowTex();
     nearCh.forEach(g=>g.d=[]); farCh.forEach(g=>g.d=[]); gB.d=[]; gWh.d=[];
     $('loading').remove();
-    requestAnimationFrame(t=>{ last=t; frameLoop(t); });
+    built=true; kick();
   };
   const fontsReady = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r=>setTimeout(r,2500))]) : Promise.resolve();
   fontsReady.then(()=>setTimeout(build,30));

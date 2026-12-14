@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { profile } from "../data/profile.js";
 import { Link } from "../lib/router.jsx";
-import { hostOf, projects } from "../lib/projects.js";
+import { addressOf, projects } from "../lib/projects.js";
 import ProjectMedia from "../components/ProjectMedia.jsx";
 
 function ProjectCard({ p }) {
@@ -14,7 +14,7 @@ function ProjectCard({ p }) {
         <div className="pcard-window">
           <div className="win-bar">
             <span className="win-dots" aria-hidden="true"><i /><i /><i /></span>
-            <span className="win-url">{hostOf(p.live) || p.slug}</span>
+            <span className="win-url">{addressOf(p)}</span>
           </div>
           <div className="win-body">
             {/* videos only play while hovered, to keep the page light */}
@@ -24,7 +24,7 @@ function ProjectCard({ p }) {
         <div className="pcard-text">
           <div>
             <h2>{p.title}</h2>
-            <p className="pcard-meta">{p.role}, {p.year}</p>
+            <p className="pcard-meta">{p.role} · {p.year} · {p.status}</p>
           </div>
           <p className="pcard-tag">{p.tagline}</p>
           <div className="stack">{p.stack.map((s) => <span key={s}>{s}</span>)}</div>

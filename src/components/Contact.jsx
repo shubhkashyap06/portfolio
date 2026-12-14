@@ -46,11 +46,11 @@ export default function Contact() {
           <span className="contact-glow b" aria-hidden="true" />
           <div className="contact-left">
             <SplitHeading text="Let's build something." />
-            <p className="contact-sub">Hiring for an engineering or founding role? I usually reply within a day.</p>
+            <p className="contact-sub">Hiring an intern, building a hackathon team, or starting something? Write to me.</p>
             <a className="contact-mail" href={`mailto:${profile.email}`}>{profile.email}</a>
             <div className="contact-socials">
               {profile.socials.map((s) => <a key={s.label} href={s.url} target="_blank" rel="noreferrer">{s.label}</a>)}
-              <a href={profile.resume} target="_blank" rel="noreferrer">Résumé</a>
+              {profile.resume && <a href={profile.resume} target="_blank" rel="noreferrer">Résumé</a>}
             </div>
           </div>
 

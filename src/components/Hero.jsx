@@ -15,7 +15,7 @@ function useSource() {
 /** Portrait card that tilts toward the pointer. Falls back to a monogram until /public/me.jpg exists. */
 function PhotoCard() {
   const ref = useRef(null);
-  const [photoOk, setPhotoOk] = useState(true);
+  const [photoOk, setPhotoOk] = useState(Boolean(profile.photo));
 
   useEffect(() => {
     const el = ref.current;

@@ -35,10 +35,14 @@ export default function VideoPlayer({ src, poster, youtube, project }) {
     return (
       <div className="vp vp-empty">
         <ProjectCover project={project} />
-        <div className="vp-empty-msg">
-          <p>Demo video coming soon</p>
-          <a href={project.live} target="_blank" rel="noreferrer" className="btn btn-solid">Try the live site</a>
-        </div>
+        {(project.live || project.repo) && (
+          <div className="vp-empty-msg">
+            <p>Demo video coming soon</p>
+            <a href={project.live || project.repo} target="_blank" rel="noreferrer" className="btn btn-solid">
+              {project.live ? "Try the live site" : "Explore the code"}
+            </a>
+          </div>
+        )}
       </div>
     );
   }

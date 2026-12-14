@@ -3,15 +3,30 @@ import { profile } from "../data/profile.js";
 export const projects = profile.projects;
 export const findProject = (slug) => projects.find((p) => p.slug === slug);
 
-/** Video path: explicit `video`, or the convention public/videos/<slug>.mp4. `video: null` turns it off. */
-export const videoOf = (p) => (p.video === null ? null : p.video ?? `/videos/${p.slug}.mp4`);
+/** Demo video path, only when the project sets `video` (no guessing, so no 404s). */
+export const videoOf = (p) => p.video ?? null;
 export const posterOf = (p) => p.poster ?? undefined;
+
+/** Where a project's main button should go: the live site if there is one, else the source. */
+export const primaryLink = (p) =>
+  p.live ? { href: p.live, label: "Visit live site" } : p.repo ? { href: p.repo, label: "View source" } : null;
 
 export const hostOf = (url) => {
   try {
     return new URL(url).host.replace(/^www\./, "");
   } catch {
     return "";
+  }
+};
+
+/** Short address for the fake browser bar: live host, else github.com/owner/repo. */
+export const addressOf = (p) => {
+  if (p.live) return hostOf(p.live);
+  try {
+    const u = new URL(p.repo);
+    return `${u.host}${u.pathname}`.replace(/\/$/, "");
+  } catch {
+    return p.slug;
   }
 };
 

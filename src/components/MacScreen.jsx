@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { profile } from "../data/profile.js";
 import { prefersReducedMotion, useClock, useScrollProgress } from "../hooks";
 import { Link } from "../lib/router.jsx";
-import { hostOf, initialsOf, projects } from "../lib/projects.js";
+import { addressOf, initialsOf, primaryLink, projects } from "../lib/projects.js";
 import ProjectMedia from "./ProjectMedia.jsx";
 import SplitHeading from "./SplitHeading.jsx";
 
@@ -88,7 +88,7 @@ export default function MacScreen() {
                     <span className="win-dots" aria-hidden="true"><i /><i /><i /></span>
                     <span className="win-url">
                       <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
-                      {hostOf(p.live) || p.slug}
+                      {addressOf(p)}
                     </span>
                     <Link to={`/projects/${p.slug}`} className="win-open">Open project</Link>
                   </div>
@@ -125,16 +125,18 @@ export default function MacScreen() {
       <div className="wrap">
         <div className="mac-caption" key={p.slug}>
           <div>
-            <p className="mc-meta">{p.role}, {p.year}</p>
+            <p className="mc-meta">{p.role} · {p.year} · {p.status}</p>
             <h3>{p.title}</h3>
             <p className="mc-tag">{p.tagline}</p>
           </div>
           <div className="mc-actions">
             <Link to={`/projects/${p.slug}`} className="btn btn-solid">Read the story</Link>
-            <a href={p.live} target="_blank" rel="noreferrer" className="btn btn-line">
-              Visit live site
-              <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
-            </a>
+            {primaryLink(p) && (
+              <a href={primaryLink(p).href} target="_blank" rel="noreferrer" className="btn btn-line">
+                {primaryLink(p).label}
+                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
+              </a>
+            )}
           </div>
         </div>
         <div className="mac-tabs" role="tablist" aria-label="Choose a project">

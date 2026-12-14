@@ -1,37 +1,37 @@
 // =====================================================================
 //  EVERYTHING ABOUT YOU LIVES HERE.
 //  The whole site AND the AI assistant read from this one file.
-//  Replace every [bracketed] placeholder with your real details.
+//  (The 3D ride at public/journey/index.html has its own CONFIG block.)
 // =====================================================================
 
 export const profile = {
   name: "Shubh Kashyap",
   firstName: "Shubh",
   initials: "SK",
-  role: "Software Engineer & Founder",
-  location: "India",
+  role: "Student developer & co-founder",
+  location: "Chennai, India",
   timezone: "Asia/Kolkata",
-  status: "Open to engineering and founding-team roles",
-  email: "you@example.com",
-  resume: "/resume.pdf", // put resume.pdf inside /public
-  photo: "/me.jpg", // put me.jpg inside /public (a monogram shows until you do)
+  status: "Open to internships, hackathon teams and open-source work",
+  email: "kashyapshubh61@gmail.com",
+  resume: null, // put resume.pdf in /public and set this to "/resume.pdf" to show a Résumé link
+  photo: null, // put me.jpg in /public and set this to "/me.jpg" (a monogram shows until then)
 
   socials: [
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/your-username" },
-    { label: "GitHub", url: "https://github.com/your-username" },
-    { label: "X", url: "https://x.com/your-username" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/shubhk340/" },
+    { label: "GitHub", url: "https://github.com/shubhkashyap06" },
   ],
 
-  startedCoding: { year: 2016, when: "8th class" },
+  startedCoding: { when: "8th class" },
+  education: { degree: "B.Tech, Computer Science and Engineering", school: "SRM Institute of Science and Technology, Kattankulathur" },
 
   // Big hero headline (two lines)
-  headline: ["Software", "engineer."],
+  headline: ["Builds", "at 2 AM."],
 
   // The rotating line under the hero
-  rotating: ["Founder", "Ex-CTO at Evodoc", "Full-stack engineer", "Still learning, every day"],
+  rotating: ["Co-founder @ EvoDoc", "B.Tech CSE @ SRMIST", "Top 4 @ HackTrax 2.0", "Full-stack · Web3 · AI"],
 
   intro:
-    "I wrote my first program in 8th class and never stopped. I've founded a company, led engineering as CTO at Evodoc, and learned the hard way from a venture that didn't work. I like owning a problem end to end, from the first commit to the first paying customer.",
+    "I wrote my first line of code in 8th class. Now I study CSE at SRM Kattankulathur, co-founded EvoDoc (pre-incubated at SRM BioNEST), and spend my weekends at hackathons. I like turning everyday problems into apps people actually use.",
 
   // Oldest first. status: "shipped" | "deprecated" | "current"
   journey: [
@@ -41,155 +41,204 @@ export const profile = {
       title: "Hello, world",
       org: "Self-taught",
       status: "shipped",
-      summary: "[The first thing you built: a game, a school website, a bot.] That's where it started.",
+      summary: "Wrote my first lines of code and never really stopped. Then came the long climb of JEE preparation.",
     },
     {
       version: "v1.0",
-      when: "20XX",
-      title: "Founder",
-      org: "[First company]",
+      when: "2025",
+      title: "B.Tech CSE",
+      org: "SRMIST, Kattankulathur",
       status: "shipped",
-      summary: "[What it does, and one proof point: customers, revenue, users.]",
+      summary: "New campus, faster pace. Straight into hackathons: Smart India Hackathon (internal round), then Top 20 of 600 at Heisen Hack.",
+    },
+    {
+      version: "v1.5",
+      when: "Dec 2025",
+      title: "Organiser & mentor",
+      org: "Confluence 1.0",
+      status: "shipped",
+      summary: "Turned a conversation about first-years lacking a level playing field into a 36-hour online hackathon. 100+ teams took part.",
     },
     {
       version: "v2.0",
-      when: "20XX – 20XX",
-      title: "Co-founder",
-      org: "[Second venture]",
+      when: "2026",
+      title: "Co-founder & CTO",
+      org: "EvoDoc",
       status: "deprecated",
-      summary: "[One line on what it was and who it was for.]",
-      lesson: "[The honest lesson, e.g. talk to 50 customers before writing code.]",
+      summary: "Healthtech for better healthcare delivery in India. Pre-incubated at BRC – SRM BioNEST, and at the FounderX Global Startup Summit at IIT Madras Research Park. Then it wound down: the steepest drop so far, and the one I learned the most from.",
     },
     {
       version: "v3.0",
-      when: "20XX – 20XX",
-      title: "Chief Technology Officer",
-      org: "Evodoc",
-      status: "shipped",
-      summary: "[What you built and led: platform, team size, architecture, one result with a number.]",
+      when: "Now",
+      title: "Building in the open",
+      org: "Pit stop",
+      status: "current",
+      summary: "Finished the 10-week AICTE–EduSkills Gen AI internship (AWS Academy), placed Top 4 at HackTrax 2.0, and shipped Killswitch and PanelKit. Looking for a team to build with next.",
+    },
+  ],
+
+  // Hackathons, newest first. kind: "win" (podium/top finish) | "event" (took part) | "host" (organised)
+  hackathons: [
+    {
+      name: "HackTrax 2.0",
+      org: "Alexa Developers SRM",
+      when: "Mar 2026",
+      length: "2 days",
+      result: "Top 4",
+      kind: "win",
+      detail: "Rank 4 out of hundreds of teams in a two-day hackathon at SRM.",
     },
     {
-      version: "v4.0",
-      when: "Now",
-      title: "Learning, and looking for the next build",
-      org: "Open to roles",
-      status: "current",
-      summary: "[What you're going deep on now.] Looking for a team where I can own outcomes, not just tickets.",
+      name: "Confluence 1.0",
+      org: "THE HELPER · Unstop · React Kolkata",
+      when: "Dec 2025",
+      length: "36 hours, online",
+      result: "Organiser",
+      kind: "host",
+      detail: "Co-organised and mentored a hackathon where learning matters more than winning. 100+ teams.",
+    },
+    {
+      name: "Heisen Hack 2025",
+      org: "SRM ACM SIGKDD",
+      when: "Oct 2025",
+      length: "36 hours",
+      result: "Top 20 of 600",
+      kind: "win",
+      detail: "Team AltMind, Health Hackers track: an AI gym instructor that corrects posture for home workouts, built with MediaPipe and OpenCV.",
+    },
+    {
+      name: "Smart India Hackathon",
+      org: "Internal round · DEI, SRMIST",
+      when: "Sep 2025",
+      length: "3 days",
+      result: "Participant",
+      kind: "event",
+      detail: "The institute round of the Ministry of Education's national hackathon.",
     },
   ],
 
   // Each project gets its own page at /projects/<slug>.
-  // Demo video: drop an .mp4 at public/videos/<slug>.mp4 (and optionally a poster .jpg).
-  // No video yet? The page shows a generated preview instead. Prefer YouTube? Set youtube: "VIDEO_ID".
+  // Demo video: drop an .mp4 at public/videos/<slug>.mp4 and set video: "/videos/<slug>.mp4".
+  // Prefer YouTube? Set youtube: "VIDEO_ID". No video? A generated preview is shown.
   projects: [
     {
-      slug: "evodoc-platform",
-      title: "Evodoc platform",
-      role: "CTO",
-      status: "In production",
-      year: "20XX",
-      timeline: "[e.g. 18 months]",
-      team: "[e.g. 6 engineers]",
-      tagline: "[One line: what it is and who it's for.]",
-      stack: ["React", "Node.js", "PostgreSQL", "AWS"],
-      color: "#2fb67c",
-      live: "https://evodoc.example.com",
-      repo: null,
+      slug: "killswitch",
+      title: "Killswitch",
+      role: "Full-stack & smart contracts",
+      status: "Working prototype",
+      year: "2026",
+      tagline: "AI-driven threat interception that freezes a DeFi vault before an exploit can drain it.",
+      stack: ["Solidity", "Hardhat", "Node.js", "Python", "FastAPI", "React", "wagmi", "TypeScript"],
+      color: "#ff5a4e",
+      live: null,
+      repo: "https://github.com/shubhkashyap06/killswitch",
       highlights: [
-        { value: "[10k+]", label: "[users]" },
-        { value: "[40%]", label: "[lower infra cost]" },
-        { value: "[6]", label: "[engineers hired]" },
+        { value: "~1.2 s", label: "to freeze a sliced rug-pull drain" },
+        { value: "400 ms", label: "mempool polling interval" },
+        { value: "3", label: "exploit simulations that ship with it" },
       ],
       story: [
-        { heading: "The problem", body: "[What was broken or missing, and for whom. Keep it concrete.]" },
-        { heading: "What I built", body: "[The product, the architecture you chose and why, and what you owned personally.]" },
-        { heading: "The hard part", body: "[The toughest technical or team challenge, and how you got through it.]" },
-        { heading: "What happened", body: "[Results: users, revenue, speed, what you'd do differently.]" },
+        { heading: "The problem", body: "Rug-pulls, flash-loan attacks and zero-days drain DeFi liquidity in seconds, long before a human can react. Attackers also slice withdrawals to slip under simple per-transaction limits." },
+        { heading: "What I built", body: "Three layers. A Solidity LiquidityVault caps any single withdrawal at 30% of TVL and has a guardian-only freeze(). A Node.js and Python monitoring engine polls the mempool every 400 ms, scores transaction cadence and volume with LLM-backed heuristics, and signs a freeze() as the guardian once the threat score passes 80. A React, Vite and wagmi command center shows live TVL, the threat meter and admin overrides through MetaMask." },
+        { heading: "Proving it", body: "It ships with three attack scripts: a two-phase rug-pull, a sybil burner-wallet drain and a slow multi-block micro-drain. In the rug-pull, the 80% grab is blocked by the EVM outright, and the 29.9% slices that dodge the cap are caught and frozen in about 1.2 seconds." },
       ],
     },
     {
-      slug: "startup-product",
-      title: "[Startup product]",
-      role: "Founder",
-      status: "Shipped",
-      year: "20XX",
-      timeline: "[e.g. 1 year]",
-      team: "[e.g. 3 people]",
-      tagline: "[What it did and who used it.]",
-      stack: ["Next.js", "Firebase", "Stripe"],
-      color: "#f5a524",
-      live: "https://example.com",
-      repo: null,
-      highlights: [],
-      story: [
-        { heading: "The problem", body: "[Why you started it.]" },
-        { heading: "What I built", body: "[The first version and how it grew.]" },
-        { heading: "What happened", body: "[Traction, and what you learned as a founder.]" },
-      ],
-    },
-    {
-      slug: "side-project",
-      title: "[Side project]",
+      slug: "panelkit",
+      title: "PanelKit",
       role: "Solo builder",
       status: "Open source",
-      year: "20XX",
-      timeline: "[e.g. 3 weekends]",
-      team: "Just me",
-      tagline: "[Something you built to learn. It shows curiosity.]",
-      stack: ["Python", "FastAPI", "LLMs"],
-      color: "#a78bfa",
-      live: "https://example.com",
-      repo: "https://github.com/your-username",
-      highlights: [],
+      year: "2026",
+      tagline: "A multi-tenant headless CMS that plugs into any website. Edit, publish, and the live site updates in seconds.",
+      stack: ["TypeScript", "React", "Express", "Firebase", "Vercel", "Tailwind", "zod"],
+      color: "#7c7cff",
+      live: null,
+      repo: "https://github.com/shubhkashyap06/Panel-kit",
+      highlights: [
+        { value: "~9 KB", label: "dependency-free embed script" },
+        { value: "3", label: "ways in: script tag, REST, typed SDK" },
+        { value: "Seconds", label: "from Publish to live, no redeploy" },
+      ],
       story: [
-        { heading: "Why I built it", body: "[The itch you were scratching.]" },
-        { heading: "How it works", body: "[A short tour of the interesting bits.]" },
-        { heading: "What I learned", body: "[The skill this project gave you.]" },
+        { heading: "The problem", body: "Plain HTML, WordPress, Webflow and React sites all need someone to change their text and images, and that usually means a developer and a redeploy." },
+        { heading: "What I built", body: "An Express + TypeScript API on Vercel, a React dashboard with a live site editor (click anything on your real site to edit it), drafts, version history, a media library, roles and an activity log, plus a 9 KB embed script and a typed client SDK with React hooks. Firestore and Cloud Storage hold the data." },
+        { heading: "Security first", body: "Every write goes through the API, and Firestore rules deny client writes. Tenants are isolated (non-members get 404, not 403). Rich text is sanitised, uploads use signed URLs with a MIME allowlist, and every input is validated with zod behind Helmet and rate limits." },
+      ],
+    },
+    {
+      slug: "taskorbit",
+      title: "TaskOrbit",
+      role: "Solo builder",
+      status: "Live",
+      year: "2026",
+      tagline: "A collaborative Kanban workspace with realtime team updates, a calendar and weekly productivity reviews.",
+      stack: ["React", "Vite", "Supabase", "dnd-kit", "FullCalendar", "Recharts"],
+      color: "#2fd38a",
+      live: "https://task-orbit-one.vercel.app",
+      repo: "https://github.com/shubhkashyap06/TASK-ORBIT",
+      highlights: [
+        { value: "Realtime", label: "task sync across teammates" },
+        { value: "3", label: "views: board, calendar, analytics" },
+        { value: "Mobile", label: "first, with swipe gestures" },
+      ],
+      story: [
+        { heading: "The problem", body: "Personal to-do apps and team boards live in different places, and neither tells you how your week actually went." },
+        { heading: "What I built", body: "Personal and team Kanban boards with drag and drop, invite codes, assignees and Focus Mode; a calendar where dragging a task changes its due date; and weekly and monthly reviews with charts. Supabase handles auth, Postgres and realtime updates." },
+        { heading: "The details", body: "Completed tasks archive themselves after two days (configurable). On phones you get swipeable columns, swipe-to-move and a floating add button. The landing page has characters whose eyes follow your cursor, or your finger." },
       ],
     },
   ],
 
+  // Smaller builds, shown as a list under the featured work
+  moreProjects: [
+    { title: "Splitsa", note: "Offline-first expense splitting with insights", stack: "Flutter · Dart", url: "https://github.com/shubhkashyap06/Splitsa" },
+    { title: "ispeak.in", note: "Mental-health platform, built with EvoDev-WWorks", stack: "HTML · CSS · JS", url: "https://ispeakin.vercel.app" },
+    { title: "GeoAttend", note: "Geofenced attendance with a C++ OOP REST backend", stack: "C++ · Crow · SQLite", url: "https://geoattend-theta.vercel.app" },
+    { title: "Smart Student Hub", note: "Verified student portfolios with faculty approval", stack: "TypeScript · React", url: "https://studenthub-tau.vercel.app" },
+  ],
+
   skills: [
     {
-      group: "Engineering",
+      group: "Build",
       items: [
-        { name: "React", note: "Built Evodoc's web app" },
-        { name: "Node.js", note: "APIs and backend services in production" },
-        { name: "Python", note: "Automation, data and AI work" },
-        { name: "PostgreSQL", note: "Primary database across my products" },
-        { name: "AWS", note: "Ran production infrastructure" },
-        { name: "Docker", note: "Repeatable deploys" },
+        { name: "React + TypeScript", note: "Killswitch, PanelKit and TaskOrbit" },
+        { name: "Node.js + Express", note: "PanelKit's API on Vercel" },
+        { name: "Firebase & Supabase", note: "Auth, databases, storage, realtime" },
+        { name: "Flutter / Dart", note: "Splitsa, offline-first" },
+        { name: "C++ & Java", note: "GeoAttend's OOP backend, OOP coursework" },
       ],
     },
     {
-      group: "Leadership",
+      group: "Go deep",
       items: [
-        { name: "Hiring", note: "Built the engineering team as CTO" },
-        { name: "Architecture", note: "Chose Evodoc's stack and system design" },
-        { name: "Delivery", note: "Shipped on a startup clock" },
-        { name: "Mentoring", note: "Code reviews and growing junior engineers" },
+        { name: "Solidity + Hardhat", note: "Killswitch's vault and circuit breakers" },
+        { name: "Python", note: "Killswitch's threat-analysis endpoints" },
+        { name: "Generative AI", note: "AICTE–EduSkills internship, AWS Academy" },
+        { name: "Computer vision", note: "MediaPipe + OpenCV at Heisen Hack" },
+        { name: "Security", note: "Tenant isolation and sanitising in PanelKit" },
       ],
     },
     {
-      group: "Business",
+      group: "Beyond code",
       items: [
-        { name: "0 → 1", note: "Took ideas from nothing to launched" },
-        { name: "Product", note: "Turned user conversations into roadmap" },
-        { name: "Fundraising", note: "Pitched investors and early customers" },
-        { name: "Resilience", note: "Shut a company down and kept building" },
+        { name: "Founding", note: "Co-founded EvoDoc, SRM BioNEST" },
+        { name: "Organising", note: "Confluence 1.0, 100+ teams" },
+        { name: "Mentoring", note: "Mentored teams at Confluence 1.0" },
+        { name: "Hackathons", note: "Four and counting" },
+        { name: "Resilience", note: "Saw a startup wind down, kept building" },
       ],
     },
   ],
 
   // Extra facts only the AI assistant uses (not shown on the page)
   assistantFacts: [
-    "Prefers small, fast teams where engineers talk to users.",
-    "[Notice period / availability, e.g. can join in 2 weeks.]",
-    "[Preferred locations or remote.]",
+    "Completed the 10-week AICTE–EduSkills Gen AI Virtual Internship (Jan–Mar 2026), curriculum by AWS Academy, with an O (Outstanding) grade.",
+    "Attended the FounderX Global Startup Summit at IIT Madras Research Park in January 2026.",
+    "Also built ispeak.in with EvoDev-WWorks, Splitsa, GeoAttend and Smart Student Hub.",
   ],
 
   assistant: {
-    greeting: "Hi! Ask me anything about the work, the startups, or availability.",
-    suggestions: ["Are you open to work?", "What did you do at Evodoc?", "Why did the startup fail?", "What's your stack?"],
+    greeting: "Hi! Ask me anything about Shubh's projects, hackathons, EvoDoc or availability.",
+    suggestions: ["Is Shubh open to internships?", "What is Killswitch?", "Which hackathons has he done?", "What happened with EvoDoc?"],
   },
 };

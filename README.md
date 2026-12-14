@@ -1,77 +1,79 @@
-# Portfolio — React + Vite
+# Shubh Kashyap — portfolio
 
-A portfolio site for an engineer and founder: smooth scrolling, a page-load intro, a floating nav, a self-drawing changelog timeline, a cursor-following project preview, and an "Ask AI" assistant that answers questions about you.
+My portfolio: a React + Vite site with a 3D ride through my story built in.
 
-## 1. Run it
+- **Hero** with my profile rendered as code, a cursor spotlight and a typewriter
+- **Changelog**: my journey as versioned releases, drawn as you scroll (a vertical rail on phones)
+- **The ride**: a WebGL mountain road where the height follows the story — 8th class → JEE → SRM → hackathons → EvoDoc → next station. It plays inside the page on laptops and tablets, opens full screen on phones, and pauses when you scroll away.
+- **Hackathons**: HackTrax 2.0 (Top 4), Heisen Hack 2025 (Top 20 of 600), Smart India Hackathon internal round, and Confluence 1.0, which I co-organised
+- **Selected work**: Killswitch, PanelKit and TaskOrbit on a MacBook mockup, each with its own page at `/projects/<slug>`, plus smaller builds
+- **Toolbox**, **contact form** (prepares an email), an **Ask AI** assistant, light/dark mode, and an animated footer scene
+
+No 3D library: the ride is plain WebGL in one file, and its code only loads when someone starts it.
+
+## Run it
 
 ```bash
 npm install
-npm run dev
+npm run dev        # http://localhost:5173
+npm run build      # production build in dist/
 ```
 
-Open http://localhost:5173.
+## Edit the content
 
-## 2. Make it yours (10 minutes)
+| What | Where |
+| --- | --- |
+| Everything on the site and everything the AI knows | `src/data/profile.js` |
+| The 3D ride's text, hackathon boards and links | `CONFIG` and `STATIONS` near the top of the script in `public/journey/index.html` |
+| Colours and fonts | tokens at the top of `src/styles/global.css` |
+| Footer scene copy | `CONFIG` in `src/components/scene/shubh-footer.js` |
 
-Everything about you is in **one file: `src/data/profile.js`**. The page and the AI assistant both read from it.
+Optional extras in `profile.js`:
 
-- Replace every `[bracketed]` placeholder, plus your name, email, initials and links.
-- Put your photo at `public/me.jpg` (portrait, about 4:5). It shows in black and white and turns to colour on hover.
-- Put your résumé at `public/resume.pdf`.
-- Change `startedCoding.year` to the year you were in 8th class.
-- Update the `<title>` and description in `index.html`, and the letters in `public/favicon.svg`.
+- **Photo**: put `me.jpg` (portrait, about 4:5) in `public/` and set `photo: "/me.jpg"`. Until then a monogram shows.
+- **Résumé**: put `resume.pdf` in `public/` and set `resume: "/resume.pdf"`. The Résumé link appears on its own. In the ride, set `links.resume` too.
+- **Demo videos**: see `public/videos/README.txt`. Or set `youtube: "VIDEO_ID"` on a project.
+- **Live link**: set `live` on a project. Without one, its buttons point to the GitHub repo.
 
-Colours and fonts are the tokens at the top of `src/styles/global.css`.
+## Deploy on Vercel (free)
 
-## Projects, demo videos and stories
+1. Import this repo at vercel.com → **Add New Project**. Vercel detects Vite on its own.
+2. Deploy. Add a custom domain under **Settings → Domains** if you like.
 
-Each project in `profile.js` gets:
-- a dock icon on the Mac screen on the home page,
-- its own page at `/projects/<slug>` with a video player, live link, source link, key facts, highlights and the story,
-- a card on `/projects`.
+`vercel.json` sends every route to the React app except `/api/*` and `/journey/*`, so deep links like `/projects/killswitch` work and the ride is served as its own page at `/journey/index.html`.
 
-To add a demo video, drop an `.mp4` into `public/videos/` named after the slug (for example `public/videos/evodoc-platform.mp4`). It plays muted on the Mac screen and with full controls on the project page. Until then a generated preview is shown. For YouTube instead, add `youtube: "VIDEO_ID"` to the project. Record at 16:10 (1280×800 or 1920×1200) so it fills the Mac frame.
+### Turn on the real AI assistant (optional)
 
-## 3. Deploy (free) on Vercel
-
-1. Push this folder to a GitHub repo.
-2. Go to vercel.com → **Add New Project** → import the repo. Vercel detects Vite on its own.
-3. Deploy. Add your custom domain under **Settings → Domains**.
-
-## 4. Turn on the real AI assistant (optional)
-
-Without this, the chat still works: it answers from `profile.js` with built-in replies.
-
-To make it a real AI:
+Without this, the chat answers from `profile.js` with built-in replies.
 
 1. Get an API key at console.anthropic.com.
-2. In Vercel → your project → **Settings → Environment Variables**, add `ANTHROPIC_API_KEY`.
-3. Redeploy.
+2. In Vercel → **Settings → Environment Variables**, add `ANTHROPIC_API_KEY`. Optionally set `ANTHROPIC_MODEL`.
+3. Redeploy. The key stays on the server (`api/chat.js`) and never reaches the browser.
 
-The key stays on the server (`api/chat.js`) and is never sent to the browser. The assistant only answers from your profile and won't make things up. Text in `[brackets]` counts as unknown. To change the model, set `ANTHROPIC_MODEL`.
-
-Use `vercel dev` instead of `npm run dev` if you want to test the real AI locally.
+Use `vercel dev` instead of `npm run dev` to try the real AI locally.
 
 ## What's where
 
 | File | What it does |
 | --- | --- |
-| `src/data/profile.js` | All your content |
-| `src/components/Preloader.jsx` | 0→100 counter and curtain intro (once per visit) |
-| `src/components/Nav.jsx` | Floating pill nav, expanding menu, dark mode toggle |
-| `src/components/Hero.jsx` | Giant headline, your profile as code with a cursor spotlight, typewriter |
-| `src/components/Journey.jsx` | Changelog timeline: a wave that draws as you scroll (a vertical rail on mobile) |
-| `src/components/MacScreen.jsx` | MacBook mockup with a dock of your projects (home page) |
-| `src/components/VideoPlayer.jsx` | Custom demo player: speed, mute, fullscreen, keyboard shortcuts |
-| `src/pages/ProjectPage.jsx` | One page per project: demo, links, facts, story |
-| `src/pages/ProjectsPage.jsx` | All projects |
-| `src/lib/router.jsx` | Tiny router for the pages (`vercel.json` makes deep links work) |
-| `src/components/Skills.jsx` | Marquee and skill groups |
-| `src/components/Contact.jsx` | Form that prepares an email |
-| `src/components/Footer.jsx` | Footer links plus the animated scene |
-| `src/components/scene/shubh-footer.js` | Shubh's footer scene (web component). Name/time come from `profile.js`; copy lines live in its `CONFIG` |
-| `src/components/AskAI.jsx` | The chat widget |
-| `api/chat.js` | Serverless function that talks to Claude |
+| `src/data/profile.js` | All the content |
+| `src/pages/Home.jsx` | Section order on the home page |
+| `src/components/Hero.jsx` | Headline, code backdrop, typewriter, photo card |
+| `src/components/Journey.jsx` | Changelog timeline |
+| `src/components/Ride.jsx` | Embeds the 3D ride, pauses it off-screen |
+| `src/components/Hackathons.jsx` | Hackathon stats and cards |
+| `src/components/MacScreen.jsx` | MacBook mockup with a dock of projects |
+| `src/components/MoreBuilds.jsx` | List of smaller projects |
+| `src/pages/ProjectPage.jsx`, `ProjectsPage.jsx` | Project pages |
+| `src/components/AskAI.jsx`, `src/lib/assistant.js`, `api/chat.js` | The AI assistant |
+| `public/journey/index.html` | The 3D ride (one self-contained file) |
 | `src/hooks/index.js` | Smooth scroll (Lenis), in-view, scroll progress, theme, clock, typewriter |
 
-Motion respects the visitor's "reduce motion" setting.
+Motion respects the visitor's "reduce motion" setting. On touch screens the hover-only effects are switched off, so phones only run what they need.
+
+## Ride controls
+
+- Laptop: → or D for gas, ← or A to brake, R to restart
+- Phone: GAS and BRAKE pedals on screen
+- "Start the ride" runs autopilot through the whole story in about two minutes
+- "Quality: High / Light" toggles a lighter mode. Phones start in Light, and laptops drop to Light if the frame rate is low.

@@ -89,7 +89,7 @@ export default function MacScreen() {
                     <span className="win-dots" aria-hidden="true"><i /><i /><i /></span>
                     <span className="win-url">
                       <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
-                      {addressOf(p)}
+                      <span className="win-addr">{addressOf(p)}</span>
                     </span>
                     <Link to={`/projects/${p.slug}`} className="win-open">Open project</Link>
                   </div>

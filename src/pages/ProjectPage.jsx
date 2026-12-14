@@ -76,7 +76,7 @@ export default function ProjectPage({ slug }) {
         <div className="pp-window">
           <div className="win-bar">
             <span className="win-dots" aria-hidden="true"><i /><i /><i /></span>
-            <span className="win-url">{addressOf(p)}</span>
+            <span className="win-url"><span className="win-addr">{addressOf(p)}</span></span>
             {main && <a className="win-open" href={main.href} target="_blank" rel="noreferrer">{p.live ? "Open live" : "Open repo"}</a>}
           </div>
           <VideoPlayer key={p.slug} src={videoOf(p)} poster={posterOf(p)} youtube={p.youtube} project={p} />

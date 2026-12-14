@@ -69,14 +69,20 @@ export function localReply(question) {
 }
 
 // ---------- Ask the real AI, fall back to local answers ----------
+let apiDown = false; // after one failed call (no API key, static host), stay on local answers
+
 export async function getReply(history) {
   try {
+    if (apiDown) throw new Error("api off");
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ messages: history }),
     });
-    if (!res.ok) throw new Error(String(res.status));
+    if (!res.ok) {
+      apiDown = true;
+      throw new Error(String(res.status));
+    }
     const data = await res.json();
     if (!data.reply) throw new Error("empty");
     return data.reply;

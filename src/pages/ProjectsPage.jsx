@@ -15,7 +15,7 @@ function ProjectCard({ p }) {
         <div className="pcard-window">
           <div className="win-bar">
             <span className="win-dots" aria-hidden="true"><i /><i /><i /></span>
-            <span className="win-url">{addressOf(p)}</span>
+            <span className="win-url"><span className="win-addr">{addressOf(p)}</span></span>
           </div>
           <div className="win-body">
             {/* videos only play while hovered, to keep the page light */}

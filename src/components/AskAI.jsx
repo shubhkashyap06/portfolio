@@ -58,7 +58,7 @@ export default function AskAI({ open, setOpen }) {
     <>
       <button className={`ask-fab ${open || !pastHero ? "hide" : ""}`} onClick={() => setOpen(true)} aria-label="Open AI assistant">
         <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" /></svg>
-        Ask AI
+        <span className="fab-label">Ask AI</span>
       </button>
 
       <div className={`ask-panel ${open ? "open" : ""}`} role="dialog" aria-modal="false" aria-label="AI assistant" inert={!open}>

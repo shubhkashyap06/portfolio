@@ -3,8 +3,8 @@ import { profile } from "../data/profile.js";
 import SplitHeading from "./SplitHeading.jsx";
 
 /* "Ask your AI how I'd fit": builds one honest question about Shubh from profile.js,
-   then opens it in ChatGPT (pre-filled via ?q=) or Gemini (copied, since Gemini's web
-   app has no pre-fill link). The visitor's own AI gives the answer. */
+   then opens it in ChatGPT or Claude, both pre-filled via ?q=. The question is also
+   copied on click, in case the link can't fill it in. The visitor's own AI answers. */
 
 const linkOf = (label) => profile.socials.find((s) => s.label === label)?.url;
 
@@ -36,10 +36,10 @@ const AIS = [
     href: (q) => `https://chatgpt.com/?hints=search&q=${encodeURIComponent(q)}`,
   },
   {
-    id: "gemini",
-    name: "Gemini",
-    note: "Copies the question, then just paste it",
-    href: (q) => `https://gemini.google.com/app?q=${encodeURIComponent(q)}`,
+    id: "claude",
+    name: "Claude",
+    note: "Opens with the question filled in",
+    href: (q) => `https://claude.ai/new?q=${encodeURIComponent(q)}`,
   },
 ];
 

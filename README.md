@@ -8,7 +8,7 @@ My portfolio: a React + Vite site with a 3D ride through my story built in.
 - **Hackathons**: HackTrax 2.0 (Top 4), Heisen Hack 2025 (Top 20 of 600), Smart India Hackathon internal round, and Confluence 1.0, which I co-organised
 - **Selected work**: Killswitch, PanelKit and TaskOrbit on a MacBook mockup, each with its own page at `/projects/<slug>`, plus smaller builds
 - **Toolbox**, **contact form** (prepares an email), an **Ask AI** assistant, light/dark mode, and an animated footer scene
-- **Ask your AI how I'd fit**, just above the footer on every page: a visitor types their company and role, and one click sends an honest question about me to ChatGPT (pre-filled) or Gemini (copied to the clipboard, because Gemini's web app has no pre-fill link). The question is built from `profile.js`.
+- **Ask your AI how I'd fit**, just above the footer on every page: a visitor types their company and role, and one click opens ChatGPT or Claude with an honest question about me already filled in (it's also copied to the clipboard, just in case). The question is built from `profile.js`.
 
 No 3D library: the ride is plain WebGL in one file, and its code only loads when someone starts it.
 
@@ -67,7 +67,7 @@ Use `vercel dev` instead of `npm run dev` to try the real AI locally.
 | `src/components/MoreBuilds.jsx` | List of smaller projects |
 | `src/pages/ProjectPage.jsx`, `ProjectsPage.jsx` | Project pages |
 | `src/components/AskAI.jsx`, `src/lib/assistant.js`, `api/chat.js` | The AI assistant |
-| `src/components/FitCheck.jsx` | "Ask your AI how I'd fit" (ChatGPT and Gemini buttons) |
+| `src/components/FitCheck.jsx` | "Ask your AI how I'd fit" (ChatGPT and Claude buttons) |
 | `public/journey/index.html` | The 3D ride (one self-contained file) |
 | `src/hooks/index.js` | Smooth scroll (Lenis), in-view, scroll progress, theme, clock, typewriter |
 

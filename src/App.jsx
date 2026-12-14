@@ -5,6 +5,7 @@ import { findProject } from "./lib/projects.js";
 import Preloader from "./components/Preloader.jsx";
 import Nav from "./components/Nav.jsx";
 import Footer from "./components/Footer.jsx";
+import FitCheck from "./components/FitCheck.jsx";
 import AskAI from "./components/AskAI.jsx";
 import Home from "./pages/Home.jsx";
 import ProjectsPage from "./pages/ProjectsPage.jsx";
@@ -69,6 +70,7 @@ export default function App() {
       <a className="skip-link" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus(); }}>Skip to content</a>
       <Nav theme={theme} onToggleTheme={toggleTheme} />
       <main id="main" tabIndex={-1} key={shown}>{page}</main>
+      <FitCheck />
       <Footer />
       <AskAI open={askOpen} setOpen={setAskOpen} />
     </div>

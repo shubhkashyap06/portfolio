@@ -982,3 +982,57 @@ html { overflow-x: clip; }
   .hero-actions { margin-top: 18px; }
   .hero-photo { width: clamp(130px, 12vw, 170px); }
 }
+
+/* =====================================================================
+   ASK YOUR AI HOW I'D FIT (just above the footer, on every page)
+   ===================================================================== */
+.fit { padding-top: clamp(24px, 4vw, 48px); }
+.fit-card {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 64px);
+  padding: clamp(28px, 5vw, 64px); border: 1px solid var(--line); border-radius: clamp(22px, 3vw, 36px); background: var(--surface);
+}
+.fit-card::before {
+  content: ""; position: absolute; z-index: -1; inset: auto -10% -60% 30%; height: 120%; pointer-events: none; filter: blur(60px); opacity: 0.55;
+  background: radial-gradient(closest-side at 35% 50%, rgb(16 163 127 / 0.28), transparent), radial-gradient(closest-side at 70% 50%, rgb(66 133 244 / 0.28), rgb(155 114 203 / 0.12) 60%, transparent);
+}
+.fit-kicker { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-weight: 600; font-size: 0.92rem; margin-bottom: 18px; }
+.fit-spark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--ink); color: var(--bg); }
+.fit-spark svg { font-size: 16px; fill: currentColor; stroke: none; }
+.fit .split { font-size: clamp(2.3rem, 5vw, 4.4rem); }
+.fit-sub { color: var(--muted); margin-top: 18px; max-width: 40ch; }
+.fit-body { display: grid; gap: 16px; align-content: start; }
+.fit-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fit-fields label { display: grid; gap: 6px; font-size: 0.88rem; color: var(--muted); font-weight: 500; }
+.fit-lab { display: flex; align-items: baseline; gap: 8px; }
+.fit-lab em { font-style: normal; font-size: 0.78rem; opacity: 0.7; font-weight: 400; }
+.fit-fields input { font: inherit; font-size: 1rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; width: 100%; }
+.fit-fields input:focus { outline: none; border-color: var(--ink); }
+.fit-ais { display: grid; gap: 10px; }
+.fit-ai {
+  --c: #10a37f;
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 16px; align-items: center;
+  padding: 18px 20px; border-radius: 18px; text-decoration: none; background: var(--bg); border: 1px solid var(--line);
+  transition: border-color 0.25s, transform 0.35s var(--ease-out), box-shadow 0.35s;
+}
+.fit-ai.gemini { --c: #4285f4; }
+.fit-ai:hover { border-color: var(--c); transform: translateY(-2px); box-shadow: 0 18px 40px -24px var(--c); }
+.fit-num { grid-row: 1 / span 2; font-family: var(--mono); font-size: 0.8rem; color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 999px; padding: 4px 8px; }
+.fit-name { font-size: clamp(1.25rem, 2vw, 1.55rem); font-weight: 750; letter-spacing: -0.02em; line-height: 1.15; }
+.fit-ai.gemini .fit-name { background: linear-gradient(90deg, #4285f4, #9b72cb 55%, #d96570); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fit-note { grid-column: 2; color: var(--muted); font-size: 0.88rem; }
+.fit-arrow { grid-row: 1 / span 2; grid-column: 3; font-size: 1.3rem; transition: transform 0.3s var(--ease-out); }
+.fit-ai:hover .fit-arrow { transform: translate(3px, -3px); color: var(--c); }
+.fit-status { min-height: 1.3em; font-size: 0.88rem; color: var(--live); }
+.fit-prompt { border-top: 1px solid var(--line); padding-top: 12px; }
+.fit-prompt summary { cursor: pointer; font-weight: 600; font-size: 0.92rem; color: var(--ink-2); width: fit-content; }
+.fit-prompt pre { margin-top: 10px; white-space: pre-wrap; font-family: var(--mono); font-size: 0.78rem; line-height: 1.6; color: var(--ink-2); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px; max-height: 240px; overflow: auto; }
+.fit-copy { margin-top: 10px; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-weight: 600; font-size: 0.88rem; }
+.fit-copy:hover { border-color: var(--ink); }
+@media (max-width: 900px) {
+  .fit-card { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .fit-fields { grid-template-columns: 1fr; }
+  .fit-ai { padding: 16px; column-gap: 12px; }
+}

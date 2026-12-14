@@ -9,15 +9,18 @@ export function buildSystemPrompt(profile = p) {
     status: profile.status,
     email: profile.email,
     socials: profile.socials,
+    education: profile.education,
     startedCoding: profile.startedCoding,
     intro: profile.intro,
     journey: profile.journey,
+    hackathons: profile.hackathons,
     projects: profile.projects.map(({ color, ...rest }) => rest),
+    moreProjects: profile.moreProjects,
     skills: profile.skills,
     extra: profile.assistantFacts,
   };
   return [
-    `You are the assistant on ${profile.name}'s portfolio website. Most visitors are recruiters and founders deciding whether to hire ${profile.name}.`,
+    `You are the assistant on ${profile.name}'s portfolio website. Most visitors are recruiters, founders and students deciding whether to work with ${profile.name}.`,
     `Answer only from the FACTS below, in 2-4 short, warm, direct sentences. Talk about ${profile.name} in the third person.`,
     `If the facts don't cover a question, say so plainly and suggest emailing ${profile.email}. Never invent employers, dates, numbers or skills.`,
     `Text in [square brackets] is an unfilled placeholder: treat it as unknown.`,
@@ -29,36 +32,40 @@ export function buildSystemPrompt(profile = p) {
 }
 
 // ---------- Offline fallback: answers from profile data, no API needed ----------
-const clean = (s = "") => (/\[.*\]/.test(s) ? "" : s);
 const has = (q, ...words) => words.some((w) => q.includes(w));
+const list = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
 
 export function localReply(question) {
   const q = question.toLowerCase();
-  const job = (status) => p.journey.find((j) => j.status === status);
-  const cto = p.journey.find((j) => /evodoc/i.test(j.org));
-  const failed = job("deprecated");
+  const first = p.firstName;
+  const project = p.projects.find((x) => q.includes(x.title.toLowerCase()) || q.includes(x.slug));
+  const evodoc = p.journey.find((j) => /evodoc/i.test(j.org));
 
-  if (has(q, "hire", "open", "available", "availability", "job", "role", "join", "notice"))
-    return `Yes. ${p.name} is ${p.status.toLowerCase()}. The fastest way to start a conversation is email: ${p.email}.`;
-  if (has(q, "evodoc", "cto", "chief"))
-    return `${p.name} was ${cto?.title || "CTO"} at Evodoc (${cto?.when}), leading engineering. ${clean(cto?.summary) || "Ask by email for the details of what was built there."}`;
-  if (has(q, "fail", "startup", "venture", "deprecated", "lesson", "wrong"))
-    return `${p.name} co-founded ${clean(failed?.org) || "a venture"} that didn't work out. ${clean(failed?.lesson) ? "The lesson: " + failed.lesson : "It's something they talk about openly. Ask about it in an interview."}`;
-  if (has(q, "found", "company", "entrepreneur", "business"))
-    return `${p.name} has founded companies and served as CTO at Evodoc, so they think about engineering and business together.`;
-  if (has(q, "stack", "skill", "tech", "language", "react", "python", "node", "tools"))
-    return `Main tools: ${p.skills[0].items.map((s) => s.name).join(", ")}. Beyond code: ${p.skills[1].items.map((s) => s.name.toLowerCase()).join(", ")}.`;
-  if (has(q, "start", "8th", "begin", "journey", "story", "how long", "experience"))
-    return `${p.name} started coding in ${p.startedCoding.when} (${p.startedCoding.year}). Since then: founder, co-founder, CTO at Evodoc, and now looking for the next build.`;
-  if (has(q, "project", "built", "portfolio", "work"))
-    return `Highlights: ${p.projects.map((x) => clean(x.title)).filter(Boolean).join(", ") || "see the Selected work section"}. Scroll to Selected work for links.`;
-  if (has(q, "contact", "email", "reach", "linkedin", "call", "talk"))
-    return `Email ${p.email}, or find ${p.name} on ${p.socials.map((s) => s.label).join(", ")}.`;
-  if (has(q, "where", "location", "based", "remote", "relocat"))
-    return `${p.name} is based in ${p.location}. For remote or relocation questions, email ${p.email}.`;
+  if (project)
+    return `${project.title}: ${project.tagline} Built with ${list(project.stack.slice(0, 5))}.${project.live ? ` It's live at ${project.live}.` : ""} The full story is on its project page.`;
+  if (has(q, "hackathon", "hack", "competition", "sih", "heisen", "hacktrax", "confluence", "won", "win"))
+    return `${first} has done ${p.hackathons.length} hackathons: ${list(p.hackathons.map((h) => `${h.name} (${h.result})`))}. At Heisen Hack his team built an AI gym instructor with MediaPipe and OpenCV.`;
+  if (has(q, "evodoc", "startup", "founder", "co-found", "cto", "company", "bionest", "fail"))
+    return `${first} co-founded EvoDoc as CTO (${evodoc?.when}), a healthtech startup aimed at better healthcare delivery in India. It was pre-incubated at BRC – SRM BioNEST, then wound down, and ${first} counts it as the experience he learned the most from.`;
+  if (has(q, "aws", "gen ai", "genai", "certif", "course", "virtual intern"))
+    return `${first} c${p.assistantFacts[0].slice(1)}`;
+  if (has(q, "intern", "hire", "open", "available", "availability", "job", "role", "join", "work with"))
+    return `Yes. ${first} is ${p.status.toLowerCase()}. The fastest way to start a conversation is email: ${p.email}.`;
+  if (has(q, "study", "college", "university", "degree", "srm", "student", "education", "year"))
+    return `${first} is studying ${p.education.degree} at ${p.education.school}.`;
+  if (has(q, "stack", "skill", "tech", "language", "react", "python", "node", "tools", "solidity", "web3"))
+    return `Main tools: ${list(p.skills[0].items.map((s) => s.name))}. Going deeper on ${list(p.skills[1].items.slice(0, 3).map((s) => s.name))}.`;
+  if (has(q, "start", "8th", "begin", "journey", "story", "how long", "experience", "jee"))
+    return `${first} started coding in ${p.startedCoding.when}, prepared for JEE, joined SRM, went straight into hackathons, co-founded EvoDoc and is now building in the open. You can also ride the story in 3D further down the page.`;
+  if (has(q, "project", "built", "portfolio", "work", "github"))
+    return `Featured: ${list(p.projects.map((x) => x.title))}. Also ${list(p.moreProjects.map((x) => x.title))}. Everything is on GitHub.`;
+  if (has(q, "contact", "email", "reach", "linkedin", "call", "talk", "mail"))
+    return `Email ${p.email}, or find ${first} on ${list(p.socials.map((s) => s.label))}.`;
+  if (has(q, "where", "location", "based", "remote", "relocat", "live"))
+    return `${first} is based in ${p.location}. For remote or relocation questions, email ${p.email}.`;
   if (/\b(hi|hello|hey|yo)\b/.test(q))
-    return `Hi! Ask me about ${p.name}'s journey, the Evodoc years, the startups, or availability.`;
-  return `I'm not sure about that one. ${p.name} can answer directly at ${p.email}.`;
+    return `Hi! Ask me about ${first}'s projects, hackathons, EvoDoc or availability.`;
+  return `I'm not sure about that one. ${first} can answer directly at ${p.email}.`;
 }
 
 // ---------- Ask the real AI, fall back to local answers ----------

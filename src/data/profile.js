@@ -65,7 +65,7 @@ export const profile = {
       title: "Co-founder & CTO",
       org: "EvoDoc",
       status: "deprecated",
-      summary: "Healthtech for better healthcare delivery in India. Pre-incubated at BRC – SRM BioNEST, and at the FounderX Global Startup Summit at IIT Madras Research Park. Then it wound down: the steepest drop so far, and the one I learned the most from.",
+      summary: "Healthtech aimed at better healthcare delivery in India, pre-incubated at BRC – SRM BioNEST. Then it wound down: the steepest drop so far, and the one I learned the most from.",
     },
     {
       version: "v3.0",

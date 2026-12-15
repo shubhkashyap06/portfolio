@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { initialsOf, posterOf, videoOf } from "../lib/projects.js";
+import { initialsOf, posterOf, previewOf } from "../lib/projects.js";
 
 /** A generated "website" preview in the project's colour, used until a real video exists. */
 export function ProjectCover({ project }) {
@@ -21,9 +21,9 @@ export function ProjectCover({ project }) {
   );
 }
 
-/** Muted looping video if public/videos/<slug>.mp4 exists, otherwise the generated cover. */
+/** Muted looping preview when the project has one, otherwise the generated cover. */
 export default function ProjectMedia({ project, play = true }) {
-  const src = videoOf(project);
+  const src = previewOf(project);
   const [failed, setFailed] = useState(false);
   if (!src || failed || !play) return <ProjectCover project={project} />;
   return (
@@ -32,7 +32,6 @@ export default function ProjectMedia({ project, play = true }) {
       <video
         key={src}
         src={src}
-        poster={posterOf(project)}
         autoPlay
         muted
         loop

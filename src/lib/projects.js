@@ -5,6 +5,8 @@ export const findProject = (slug) => projects.find((p) => p.slug === slug);
 
 /** Demo video path, only when the project sets `video` (no guessing, so no 404s). */
 export const videoOf = (p) => p.video ?? null;
+/** Small silent loop for the laptop mockup and project cards; falls back to the full video. */
+export const previewOf = (p) => p.preview ?? p.video ?? null;
 export const posterOf = (p) => p.poster ?? undefined;
 
 /** Where a project's main button should go: the live site if there is one, else the source. */

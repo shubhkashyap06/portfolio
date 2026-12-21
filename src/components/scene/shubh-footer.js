@@ -17,14 +17,12 @@
 import { profile } from "../../data/profile.js";
 
 (() => {
-// Footer scene designed by Shubh Kashyap. Name, time zone and copyright come from src/data/profile.js.
+// Footer scene designed by Shubh Kashyap. Name and time zone come from src/data/profile.js.
 const FIRST = profile.firstName;
 const CONFIG = {
   heading: 'See you around.',
   wordmark: `${FIRST.toUpperCase()}.`,
   prompt: `${FIRST.toLowerCase()}@studio:~$ building_something_cool`,
-  caption: 'Built at 2 AM. Shipped by sunrise.',
-  copyright: `© ${new Date().getFullYear()} ${profile.name}`,
   hint: 'move your cursor · click me for coffee',
   timeZone: profile.timezone,
   tzLabel: 'IST',
@@ -72,13 +70,12 @@ const CSS = /* css */ `
 .root{background:#000;overflow:hidden}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
 
-/* top band + bottom strip */
+/* top band */
 .band{min-height:150px;padding:24px clamp(20px,15vw,216px);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .band h2{margin:0;font-size:clamp(36px,4.5vw,64px);font-weight:500;letter-spacing:-.03em;color:#fff}
 .top{display:flex;align-items:center;gap:10px;color:#fff;font-size:16px;text-decoration:none;padding:12px 0}
 .top:hover{color:#bdbdbd}
 .top svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.strip{min-height:56px;padding:12px clamp(20px,15vw,216px);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:13px;color:#A3A3A3}
 
 /* stage */
 .stage{position:relative;height:var(--stage);background:var(--paper);overflow:hidden;cursor:crosshair;touch-action:pan-y}
@@ -314,7 +311,6 @@ function markup() {
       <div class="hint mono">${esc(CONFIG.hint)}</div>
     </div>
 
-    <div class="strip"><span>${esc(CONFIG.caption)}</span><span>${esc(CONFIG.copyright)}</span></div>
   </footer>`;
 }
 

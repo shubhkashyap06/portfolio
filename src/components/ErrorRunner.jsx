@@ -161,7 +161,7 @@ export default function ErrorRunner() {
     };
 
     const loop = (now) => {
-      const dt = Math.min(0.034, (now - last) / 1000);
+      const dt = Math.max(0, Math.min(0.034, (now - last) / 1000)); // a first frame can be stamped slightly early
       last = now;
       if (s.mode !== "over") step(dt);
       draw();

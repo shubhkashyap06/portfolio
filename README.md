@@ -42,19 +42,13 @@ Optional extras in `profile.js`:
 1. Import this repo at vercel.com → **Add New Project**. Vercel detects Vite on its own.
 2. Deploy. Add a custom domain under **Settings → Domains** if you like.
 
-`vercel.json` sends every route to the React app except `/api/*` and `/journey/*`, so deep links like `/projects/killswitch` work and the race is served as its own page at `/journey/index.html`.
+`vercel.json` sends every route to the React app except `/journey/*`, so deep links like `/projects/killswitch` work and the race is served as its own page at `/journey/index.html`.
 
-### Turn on the real AI assistant (optional)
+### The Ask AI chat
 
-Without this, the chat answers from `profile.js` with built-in replies.
+No AI service, key or cost: it's retrieval over your own content, running in the visitor's browser. Common questions get direct answers from `profile.js`; anything else is searched (BM25, with synonyms and spelling correction) across `src/data/knowledge.js` and every project story, hackathon and journey entry. If nothing matches well, it says so and points to your email.
 
-1. Get an API key at console.anthropic.com.
-2. In Vercel → **Settings → Environment Variables**, add `ANTHROPIC_API_KEY`. Optionally set `ANTHROPIC_MODEL`.
-3. Redeploy. The key stays on the server (`api/chat.js`) and never reaches the browser.
-
-How it stays fast: questions the site already covers (projects, skills, hackathons, contact) are answered in the browser with no network call. Anything else streams from Claude word by word, with the facts cached on the API side. No key, an error or a slow reply falls back to the on-site answers.
-
-Use `vercel dev` instead of `npm run dev` to try the real AI locally.
+To teach it something new, add an entry to `src/data/knowledge.js`: a few ways to ask, and the answer.
 
 ## What's where
 
@@ -69,7 +63,7 @@ Use `vercel dev` instead of `npm run dev` to try the real AI locally.
 | `src/components/Nav.jsx` | Top pill and side menu |
 | `src/components/MacScreen.jsx` | MacBook mockup with a dock of projects |
 | `src/pages/ProjectPage.jsx`, `ProjectsPage.jsx` | Project pages |
-| `src/components/AskAI.jsx`, `src/lib/assistant.js`, `api/chat.js` | The AI assistant |
+| `src/components/AskAI.jsx`, `src/lib/assistant.js`, `src/lib/retrieve.js`, `src/data/knowledge.js` | The Ask AI chat: panel, answers, search, your extra Q&As |
 | `src/components/FitCheck.jsx` | "Ask your AI how I'd fit" (ChatGPT and Claude buttons) |
 | `public/journey/index.html` | The race (one self-contained file) |
 | `src/hooks/index.js` | Smooth scroll (Lenis), in-view, scroll progress, theme, clock, typewriter |

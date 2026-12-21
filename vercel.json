@@ -1,5 +1,5 @@
 {
-  "rewrites": [{ "source": "/((?!api/|journey/).*)", "destination": "/index.html" }],
+  "rewrites": [{ "source": "/((?!journey/).*)", "destination": "/index.html" }],
   "headers": [
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
   ]

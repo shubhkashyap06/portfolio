@@ -1,6 +1,6 @@
 import { memo, useEffect, useRef, useState } from "react";
 import { profile } from "../data/profile.js";
-import { getReply, warmUp } from "../lib/assistant.js";
+import { getReply } from "../lib/assistant.js";
 import { prefersReducedMotion } from "../hooks";
 import { navigate } from "../lib/router.jsx";
 import { shatterClose } from "../lib/shatter.js";
@@ -18,8 +18,6 @@ function parse(text) {
   if (i < text.length) out.push({ t: text.slice(i) });
   return out;
 }
-/* While a reply streams in, hide a link or bold that hasn't fully arrived yet */
-const tidy = (t) => t.replace(/\[([^\]]*)(\]\([^)]*|\]?)$/, "$1").replace(/\*\*([^*]*)\*?$/, (m, w, i) => ((t.slice(0, i).match(/\*\*/g) || []).length % 2 ? m : w));
 const plainLength = (text) => parse(text).reduce((n, s) => n + s.t.length, 0);
 
 function Message({ text, shown, onInternal }) {
@@ -52,7 +50,6 @@ const Row = memo(function Row({ m, onInternal }) {
 export default function AskAI({ open, setOpen }) {
   const [messages, setMessages] = useState([{ role: "assistant", content: profile.assistant.greeting }]);
   const [input, setInput] = useState("");
-  const [busy, setBusy] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const [snap, setSnap] = useState(false);
   const panelRef = useRef(null);
@@ -80,7 +77,6 @@ export default function AskAI({ open, setOpen }) {
   useEffect(() => () => cancelAnimationFrame(reveal.current), []);
   useEffect(() => {
     if (!open) return;
-    warmUp();
     // on phones, don't throw the keyboard over the suggestions
     if (window.matchMedia("(pointer: fine)").matches) setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 60);
   }, [open]);
@@ -102,21 +98,17 @@ export default function AskAI({ open, setOpen }) {
   useEffect(() => {
     const el = listRef.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [messages, busy]);
+  }, [messages]);
 
-  const send = async (text) => {
+  const send = (text) => {
     const q = text.trim();
-    if (!q || busy) return;
+    if (!q) return;
     cancelAnimationFrame(reveal.current); // asked again mid-reply: finish the last one at once
     const history = [...messages.map(({ role, content }) => ({ role, content })), { role: "user", content: q }];
     const show = (content, shown) => setMessages([...history, { role: "assistant", content, shown }]);
-    setMessages(history);
     setInput("");
-    setBusy(true);
-    let streamed = false;
-    const reply = await getReply(history, (soFar) => { streamed = true; show(tidy(soFar)); });
-    setBusy(false);
-    if (streamed || prefersReducedMotion()) return show(reply);
+    const reply = getReply(history); // runs right here in the browser
+    if (prefersReducedMotion()) return show(reply);
 
     // Quick reveal: under half a second however long the reply is
     const total = plainLength(reply), ms = Math.min(420, 140 + total * 0.8), t0 = performance.now();
@@ -149,14 +141,8 @@ export default function AskAI({ open, setOpen }) {
           </button>
         </div>
 
-        <div className="ask-list" ref={listRef} data-lenis-prevent data-keep-scroll aria-live="polite" aria-busy={busy || messages.at(-1).shown !== undefined}>
+        <div className="ask-list" ref={listRef} data-lenis-prevent data-keep-scroll aria-live="polite" aria-busy={messages.at(-1).shown !== undefined}>
           {messages.map((m, i) => <Row key={i} m={m} onInternal={onInternal} />)}
-          {busy && messages.at(-1).role === "user" && (
-            <div className="msg assistant">
-              <p className="msg-who">Assistant</p>
-              <p className="typing"><span /><span /><span /></p>
-            </div>
-          )}
           {showSuggestions && (
             <div className="suggestions">
               {profile.assistant.suggestions.map((s) => (
@@ -169,11 +155,11 @@ export default function AskAI({ open, setOpen }) {
         <form className="ask-input" onSubmit={(e) => { e.preventDefault(); send(input); }}>
           <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)}
             placeholder={`Ask about ${profile.name}…`} maxLength={500} aria-label="Your question" />
-          <button type="submit" disabled={!input.trim() || busy} aria-label="Send">
+          <button type="submit" disabled={!input.trim()} aria-label="Send">
             <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
           </button>
         </form>
-        <p className="ask-note">AI can make mistakes. Confirm details by email.</p>
+        <p className="ask-note">Answers come straight from this site. Confirm details by email.</p>
       </div>
     </>
   );

@@ -117,21 +117,32 @@ img { display: block; max-width: 100%; }
 /* =====================================================================
    PRELOADER
    ===================================================================== */
-.preloader {
-  position: fixed; inset: 0; z-index: 100;
-  background: var(--invert-bg); color: var(--invert-ink);
-  padding: var(--pad); display: flex; flex-direction: column; justify-content: space-between;
-  transition: transform 1s var(--ease-io), border-radius 1s var(--ease-io);
-}
-.preloader.leaving { transform: translateY(-100%); border-radius: 0 0 50% 50% / 0 0 14vh 14vh; }
-.preloader-top { display: flex; justify-content: space-between; color: var(--invert-muted); font-size: 0.95rem; }
-.preloader-count {
-  font-size: clamp(7rem, 30vw, 24rem); line-height: 0.8; font-weight: 800;
-  font-variation-settings: "opsz" 96, "wdth" 70; letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
-}
-.preloader-bar { height: 2px; background: var(--invert-line); margin-top: 24px; }
-.preloader-bar span { display: block; height: 100%; background: var(--invert-ink); transform-origin: left; }
+.preloader { position: fixed; inset: 0; z-index: 100; color: var(--invert-ink); }
+.preloader.fly { pointer-events: none; }
+.pl-bg { position: absolute; inset: 0; background: var(--invert-bg); transition: opacity 0.7s var(--ease-io); }
+.preloader.fly .pl-bg { opacity: 0; }
+.pl-ui { position: absolute; inset: 0; padding: var(--pad); display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; transition: opacity 0.35s; }
+.preloader.fall .pl-ui, .preloader.fly .pl-ui { opacity: 0; }
+.pl-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.pl-top { position: absolute; top: var(--pad); left: var(--pad); right: var(--pad); color: var(--invert-muted); font-size: 0.9rem; }
+.pl-line { font-family: var(--mono); font-size: 0.85rem; color: var(--invert-muted); animation: plLine 0.32s var(--ease-out); padding-bottom: 6px; }
+.pl-line b { color: var(--invert-ink); font-weight: 600; margin-right: 4px; }
+.pl-line i { display: inline-block; width: 0.55em; height: 1em; margin-left: 4px; vertical-align: -0.15em; background: var(--invert-ink); animation: plBlink 1s steps(2) infinite; }
+@keyframes plLine { from { opacity: 0; transform: translateY(8px); } }
+@keyframes plBlink { 50% { opacity: 0; } }
+.pl-count { font-size: clamp(2.6rem, 7vw, 5.6rem); line-height: 0.8; font-weight: 800; font-variation-settings: "opsz" 96, "wdth" 70; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.pl-bar { height: 2px; background: var(--invert-line); }
+.pl-bar span { display: block; height: 100%; background: var(--invert-ink); transform-origin: left; }
+/* the name: same weight and spacing as the nav logo, so it can land there exactly */
+.pl-word { position: absolute; left: var(--pad); right: var(--pad); top: 46%; transform: translateY(-50%); display: flex; flex-wrap: wrap; column-gap: 0.24em; font-size: clamp(3.4rem, 13vw, 11.5rem); font-weight: 650; letter-spacing: -0.01em; line-height: normal; }
+.pl-first, .pl-last { display: inline-block; white-space: nowrap; }
+.pl-first { transform-origin: 0 0; transition: transform 0.75s cubic-bezier(0.7, 0, 0.2, 1), color 0.75s; will-change: transform; }
+.pl-ch { display: inline-block; animation: plRise 0.8s var(--ease-out) calc(var(--i) * 32ms) backwards; }
+@keyframes plRise { from { opacity: 0; transform: translateY(0.5em) rotate(4deg); filter: blur(6px); } }
+.pl-last .pl-ch { transition: transform 0.85s cubic-bezier(0.55, 0, 0.85, 0.35) var(--d), opacity 0.6s linear calc(var(--d) + 0.3s); }
+.preloader.fall .pl-last .pl-ch, .preloader.fly .pl-last .pl-ch { transform: translate(var(--dx), 110vh) rotate(var(--r)); opacity: 0; }
+.brand-hidden .nav-brand { opacity: 0; transition: none; }
+@media (max-width: 640px) { .pl-word { top: 42%; } .pl-line { font-size: 0.78rem; max-width: 60vw; } }
 
 /* =====================================================================
    SECTIONS + SPLIT HEADINGS
@@ -742,7 +753,7 @@ html { overflow-x: clip; }
   transition: top 0.5s var(--ease-out);
 }
 .app.loading .nav { top: -80px; }
-.nav-brand { font-weight: 650; font-size: 1.05rem; letter-spacing: -0.01em; transform: rotate(var(--tilt, 0deg)); transition: transform 0.5s var(--ease-out); }
+.nav-brand { font-weight: 650; font-size: 1.05rem; letter-spacing: -0.01em; transform: rotate(var(--tilt, 0deg)); transition: transform 0.5s var(--ease-out), opacity 0.15s; }
 .nav-actions { display: flex; align-items: center; gap: 4px; }
 .nav .icon-btn { width: 34px; height: 34px; font-size: 17px; }
 .nav .icon-btn:hover { background: var(--surface-2); }

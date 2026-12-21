@@ -117,7 +117,8 @@
     .sheet{padding:14px 18px} .sheet h2{font-size:28px} .sheet p{font-size:14px;margin-bottom:10px}
   }
   @media (max-height:400px){ #desc{display:none} }
-  body.embedded #portfolioLink{display:none}
+  .btn.exit{background:#191714;color:#fff;border-color:#191714}
+  .btn.exit:hover{background:#000}
 </style>
 </head>
 <body class="intro">
@@ -135,8 +136,8 @@
   </div>
   <div id="right">
     <div class="row">
+      <a class="btn exit" id="portfolioLink" href="../" target="_self">← Back to portfolio</a>
       <button class="btn quiet" id="storyBtn">Read the story</button>
-      <a class="btn quiet" id="portfolioLink" href="../" target="_top">← Portfolio</a>
     </div>
     <div class="row">
       <button class="btn" id="modeBtn">Drive myself</button>
@@ -163,6 +164,7 @@
       <button class="btn quiet" id="goStory">Read the story</button>
     </div>
     <div class="small" id="howto"></div>
+    <p class="small" style="margin-top:14px"><a class="exitLink" href="../" target="_self">← Back to portfolio</a></p>
   </div>
 </div>
 
@@ -183,6 +185,7 @@
     <div class="row" id="endLinks"></div>
     <div class="small" id="endEmail"></div>
     <div class="row" style="margin-top:16px">
+      <a class="btn exit exitLink" href="../" target="_self">← Back to portfolio</a>
       <button class="btn" id="again">Ride again</button>
       <button class="btn quiet" id="endClose">Keep exploring</button>
     </div>
@@ -1014,6 +1017,14 @@ function openStory(){
   $('story').classList.add('show');
 }
 
+/* ---------- Esc goes back to the portfolio (closes an open panel first) ---------- */
+addEventListener('keydown', e=>{
+  if(e.key!=='Escape') return;
+  const open=[...document.querySelectorAll('.overlay.show')].filter(o=>o.id!=='start');
+  if(open.length){ open.forEach(o=>o.classList.remove('show')); return; }
+  location.href = CONFIG.links.portfolio;
+});
+
 /* ---------- embedding: the portfolio page pauses us while we're off-screen ---------- */
 const EMBEDDED = window.self !== window.top;
 if(EMBEDDED) document.body.classList.add('embedded');
@@ -1029,6 +1040,7 @@ document.addEventListener('visibilitychange', kick);
   $('startTitle').textContent = `${CONFIG.name}'s journey`;
   $('howto').textContent = isTouch ? 'Use the GAS and BRAKE pedals. Turn your phone sideways for the widest view.' : 'Keyboard: → or D for gas, ← or A to brake. R restarts.';
   $('portfolioLink').href = CONFIG.links.portfolio;
+  document.querySelectorAll('.exitLink').forEach(a => a.href = CONFIG.links.portfolio);
   $('endLead').textContent = `I'm ${CONFIG.name}, ${CONFIG.role}. I'm looking for internships and a team to build with, and would love to hear from you.`;
   const L=CONFIG.links, el=$('endLinks');
   [['Email me',`mailto:${CONFIG.email}`,true],['LinkedIn',L.linkedin],['GitHub',L.github],['Resume',L.resume]].filter(([,href])=>href && href!=='#').forEach(([t,href,primary])=>{

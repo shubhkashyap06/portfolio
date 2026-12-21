@@ -52,6 +52,8 @@ Without this, the chat answers from `profile.js` with built-in replies.
 2. In Vercel → **Settings → Environment Variables**, add `ANTHROPIC_API_KEY`. Optionally set `ANTHROPIC_MODEL`.
 3. Redeploy. The key stays on the server (`api/chat.js`) and never reaches the browser.
 
+How it stays fast: questions the site already covers (projects, skills, hackathons, contact) are answered in the browser with no network call. Anything else streams from Claude word by word, with the facts cached on the API side. No key, an error or a slow reply falls back to the on-site answers.
+
 Use `vercel dev` instead of `npm run dev` to try the real AI locally.
 
 ## What's where

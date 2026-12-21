@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { profile } from "../data/profile.js";
-import { getReply } from "../lib/assistant.js";
+import { getReply, warmUp } from "../lib/assistant.js";
 import { prefersReducedMotion } from "../hooks";
 import { navigate } from "../lib/router.jsx";
 import { shatterClose } from "../lib/shatter.js";
@@ -18,6 +18,8 @@ function parse(text) {
   if (i < text.length) out.push({ t: text.slice(i) });
   return out;
 }
+/* While a reply streams in, hide a link or bold that hasn't fully arrived yet */
+const tidy = (t) => t.replace(/\[([^\]]*)(\]\([^)]*|\]?)$/, "$1").replace(/\*\*([^*]*)\*?$/, (m, w, i) => ((t.slice(0, i).match(/\*\*/g) || []).length % 2 ? m : w));
 const plainLength = (text) => parse(text).reduce((n, s) => n + s.t.length, 0);
 
 function Message({ text, shown, onInternal }) {
@@ -37,6 +39,16 @@ function Message({ text, shown, onInternal }) {
   });
 }
 
+/* Memoised, so only the reply being written re-renders, not the whole chat */
+const Row = memo(function Row({ m, onInternal }) {
+  return (
+    <div className={`msg ${m.role}`}>
+      {m.role === "assistant" && <p className="msg-who">Assistant</p>}
+      <p className="msg-text">{m.role === "assistant" ? <Message text={m.content} shown={m.shown} onInternal={onInternal} /> : m.content}</p>
+    </div>
+  );
+});
+
 export default function AskAI({ open, setOpen }) {
   const [messages, setMessages] = useState([{ role: "assistant", content: profile.assistant.greeting }]);
   const [input, setInput] = useState("");
@@ -46,6 +58,9 @@ export default function AskAI({ open, setOpen }) {
   const panelRef = useRef(null);
   const listRef = useRef(null);
   const inputRef = useRef(null);
+  const reveal = useRef(0);
+  const internal = useRef(null);
+  const onInternal = useRef((href) => internal.current(href)).current;
 
   // Close like the menu: letters fall, then the card shrinks away
   const close = (after) => {
@@ -60,8 +75,17 @@ export default function AskAI({ open, setOpen }) {
     });
   };
 
+  internal.current = (href) => close(() => navigate(href));
+
+  useEffect(() => () => cancelAnimationFrame(reveal.current), []);
   useEffect(() => {
-    if (open) setTimeout(() => inputRef.current?.focus(), 250);
+    if (!open) return;
+    warmUp();
+    // on phones, don't throw the keyboard over the suggestions
+    if (window.matchMedia("(pointer: fine)").matches) setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 60);
+  }, [open]);
+
+  useEffect(() => {
     const onKey = (e) => e.key === "Escape" && open && close();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -83,23 +107,25 @@ export default function AskAI({ open, setOpen }) {
   const send = async (text) => {
     const q = text.trim();
     if (!q || busy) return;
-    const history = [...messages, { role: "user", content: q }];
+    cancelAnimationFrame(reveal.current); // asked again mid-reply: finish the last one at once
+    const history = [...messages.map(({ role, content }) => ({ role, content })), { role: "user", content: q }];
+    const show = (content, shown) => setMessages([...history, { role: "assistant", content, shown }]);
     setMessages(history);
     setInput("");
     setBusy(true);
-    const reply = await getReply(history);
+    let streamed = false;
+    const reply = await getReply(history, (soFar) => { streamed = true; show(tidy(soFar)); });
     setBusy(false);
+    if (streamed || prefersReducedMotion()) return show(reply);
 
-    // Type the reply out (links and bold appear as they're reached)
-    const total = plainLength(reply);
-    if (prefersReducedMotion()) return setMessages([...history, { role: "assistant", content: reply }]);
-    let n = 0;
-    setMessages([...history, { role: "assistant", content: reply, shown: 0 }]);
-    const id = setInterval(() => {
-      n = Math.min(total, n + 3);
-      setMessages([...history, { role: "assistant", content: reply, shown: n >= total ? undefined : n }]);
-      if (n >= total) clearInterval(id);
-    }, 16);
+    // Quick reveal: under half a second however long the reply is
+    const total = plainLength(reply), ms = Math.min(420, 140 + total * 0.8), t0 = performance.now();
+    const step = (now) => {
+      const n = Math.ceil(total * Math.min(1, Math.max(0.05, (now - t0) / ms)));
+      show(reply, n >= total ? undefined : n);
+      if (n < total) reveal.current = requestAnimationFrame(step);
+    };
+    step(t0);
   };
 
   const showSuggestions = messages.length === 1;
@@ -123,16 +149,9 @@ export default function AskAI({ open, setOpen }) {
           </button>
         </div>
 
-        <div className="ask-list" ref={listRef} data-lenis-prevent data-keep-scroll aria-live="polite">
-          {messages.map((m, i) => (
-            <div key={i} className={`msg ${m.role}`}>
-              {m.role === "assistant" && <p className="msg-who">Assistant</p>}
-              <p className="msg-text">
-                {m.role === "assistant" ? <Message text={m.content} shown={m.shown} onInternal={(href) => close(() => navigate(href))} /> : m.content}
-              </p>
-            </div>
-          ))}
-          {busy && (
+        <div className="ask-list" ref={listRef} data-lenis-prevent data-keep-scroll aria-live="polite" aria-busy={busy || messages.at(-1).shown !== undefined}>
+          {messages.map((m, i) => <Row key={i} m={m} onInternal={onInternal} />)}
+          {busy && messages.at(-1).role === "user" && (
             <div className="msg assistant">
               <p className="msg-who">Assistant</p>
               <p className="typing"><span /><span /><span /></p>

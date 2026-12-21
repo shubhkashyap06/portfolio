@@ -9,7 +9,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         // React in its own long-cached chunk; your content changes more often than React does
-        manualChunks: { react: ["react", "react-dom"] },
+        manualChunks: (id) => (/node_modules\/(react|react-dom|scheduler)\//.test(id) ? "react" : undefined),
       },
     },
   },

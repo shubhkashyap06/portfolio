@@ -44,7 +44,7 @@ export default function Experience() {
                 <p className="exp-when">{e.when}</p>
                 <h3>{e.title}</h3>
                 <p className="exp-org">{e.org}</p>
-                <p className="exp-note">{e.note}</p>
+                <p className="exp-note">{e.note.split("**").map((t, k) => (k % 2 ? <strong key={k}>{t}</strong> : t))}</p>
               </li>
             ))}
           </ol>

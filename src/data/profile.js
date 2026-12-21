@@ -1,7 +1,7 @@
 // =====================================================================
 //  EVERYTHING ABOUT YOU LIVES HERE.
 //  The whole site AND the AI assistant read from this one file.
-//  (The 3D ride at public/journey/index.html has its own CONFIG block.)
+//  (The race at public/journey/index.html has its own CHAPTERS and STOPS lists.)
 // =====================================================================
 
 export const profile = {
@@ -22,7 +22,7 @@ export const profile = {
   ],
 
   startedCoding: { when: "8th class" },
-  education: { degree: "B.Tech, Computer Science and Engineering", school: "SRM Institute of Science and Technology, Kattankulathur" },
+  education: { degree: "B.Tech, Computer Science and Engineering", school: "SRM Institute of Science and Technology, Kattankulathur", entrance: "SRMJEEE rank 800 out of 1 lakh+ students across India" },
 
   // The big first screen: title in two lines, wrapped in < ... />, plus the two corner tags
   heroTitle: ["SOFTWARE", "ENGINEER"],
@@ -55,7 +55,7 @@ export const profile = {
       title: "B.Tech CSE",
       org: "SRMIST, Kattankulathur",
       status: "shipped",
-      summary: "New campus, faster pace. Straight into hackathons: Smart India Hackathon (internal round), then Top 20 of 600 at Heisen Hack.",
+      summary: "Got in with SRMJEEE rank 800 out of 1 lakh+ students across India. New campus, faster pace. Straight into hackathons: Smart India Hackathon (internal round), then Top 20 of 600 at Heisen Hack.",
     },
     {
       version: "v1.5",
@@ -85,7 +85,7 @@ export const profile = {
 
   // The wavy "Experience." timeline on the home page, newest first (5 fits best)
   experience: [
-    { when: "2025 – present", tag: "Current", title: "B.Tech CSE", org: "SRMIST, Kattankulathur", note: "Studying, shipping and hackathon-hopping." },
+    { when: "2025 – present", tag: "Current", title: "B.Tech CSE", org: "SRMIST, Kattankulathur", note: "Got in with **SRMJEEE rank 800** out of 1 lakh+ students. Now studying, shipping and hackathon-hopping." },
     { when: "Mar – Dec 2026", tag: "Startup", title: "Co-founder & CTO", org: "EvoDoc", note: "Built the complete backend and pipeline. Pre-incubated at SRM BioNEST." },
     { when: "Mar 2026", tag: "Top 4", title: "HackTrax 2.0", org: "Alexa Developers SRM", note: "Rank 4 out of hundreds of teams." },
     { when: "Jan – Mar 2026", tag: "Grade O", title: "Gen AI Virtual Intern", org: "AICTE–EduSkills · AWS Academy", note: "10-week internship, graded Outstanding." },
@@ -244,6 +244,7 @@ export const profile = {
   assistantFacts: [
     "Completed the 10-week AICTE–EduSkills Gen AI Virtual Internship (Jan–Mar 2026), curriculum by AWS Academy, with an O (Outstanding) grade.",
     "Attended the FounderX Global Startup Summit at IIT Madras Research Park in January 2026.",
+    "Got into SRM with SRMJEEE rank 800 out of 1 lakh+ students across India.",
   ],
 
   assistant: {

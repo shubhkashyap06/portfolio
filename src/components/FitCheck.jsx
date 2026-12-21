@@ -23,7 +23,7 @@ function buildPrompt({ company, role }, siteUrl) {
   return [
     `I'm hiring ${who}${forRole}. How would ${p.name} fit into our team?`,
     `His links: ${links}.`,
-    `Summary: ${p.education.degree} student at ${p.education.school}. Co-founded the healthtech startup EvoDoc as CTO (pre-incubated at SRM BioNEST). Hackathons: ${hacks}. Projects: ${projects}. Also completed the AICTE–EduSkills Gen AI virtual internship (AWS Academy).`,
+    `Summary: ${p.education.degree} student at ${p.education.school}. Was co-founder & CTO of the healthtech startup EvoDoc (Mar–Dec 2026), where he built the complete backend and pipeline; it was pre-incubated at SRM BioNEST. Hackathons: ${hacks}. Projects: ${projects}. Also completed the AICTE–EduSkills Gen AI virtual internship (AWS Academy).`,
     `Please give me: where he would add value, a role or team that fits him, his strengths, the gaps I should probe in an interview, and three interview questions. Be honest and specific.`,
   ].join("\n\n");
 }

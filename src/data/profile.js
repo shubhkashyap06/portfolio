@@ -14,7 +14,7 @@ export const profile = {
   status: "Open to internships, hackathon teams and open-source work",
   email: "kashyapshubh61@gmail.com",
   resume: null, // put resume.pdf in /public and set this to "/resume.pdf" to show a Résumé link
-  photo: null, // put me.jpg in /public and set this to "/me.jpg" (a monogram shows until then)
+  photo: "/me.jpg", // square, black and white works best (a monogram shows if it's missing)
 
   socials: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/shubhk340/" },
@@ -24,11 +24,17 @@ export const profile = {
   startedCoding: { when: "8th class" },
   education: { degree: "B.Tech, Computer Science and Engineering", school: "SRM Institute of Science and Technology, Kattankulathur" },
 
-  // Big hero headline (two lines)
-  headline: ["Shubh", "Kashyap."],
+  // The big first screen: title in two lines, wrapped in < ... />, plus the two corner tags
+  heroTitle: ["FULL-STACK", "DEVELOPER"],
+  heroTag: "{{ /WEB3, AI & FULL-STACK DEVELOPMENT }}",
 
-  // The rotating line under the hero
-  rotating: ["Co-founder @ EvoDoc", "B.Tech CSE @ SRMIST", "Top 4 @ HackTrax 2.0", "Full-stack · Web3 · AI"],
+  // The About block your photo flips into. Words in **double stars** are highlighted.
+  about: {
+    greeting: "Hi, I'm Shubh.",
+    sub: "Full-stack developer & co-founder.",
+    bio: "I build **full-stack products people actually use**, from a **headless CMS** running at a school in Patna to **AI-driven security** for DeFi vaults.",
+    currently: { label: "Currently at", lines: ["SRM Institute of Science and Technology", "B.Tech, Computer Science and Engineering", "Chennai, India"] },
+  },
 
   intro:
     "I wrote my first line of code in 8th class. Now I study CSE at SRM Kattankulathur, co-founded EvoDoc (pre-incubated at SRM BioNEST), and spend my weekends at hackathons. I like turning everyday problems into apps people actually use.",
@@ -61,11 +67,11 @@ export const profile = {
     },
     {
       version: "v2.0",
-      when: "2026",
+      when: "Mar – Dec 2026",
       title: "Co-founder & CTO",
       org: "EvoDoc",
       status: "deprecated",
-      summary: "Healthtech aimed at better healthcare delivery in India, pre-incubated at BRC – SRM BioNEST. Then it wound down: the steepest drop so far, and the one I learned the most from.",
+      summary: "Healthtech aimed at better healthcare delivery in India, pre-incubated at BRC – SRM BioNEST. I built its complete backend and pipeline, then moved on: the steepest drop so far, and the one I learned the most from.",
     },
     {
       version: "v3.0",
@@ -75,6 +81,15 @@ export const profile = {
       status: "current",
       summary: "Finished the 10-week AICTE–EduSkills Gen AI internship (AWS Academy), placed Top 4 at HackTrax 2.0, and shipped Killswitch and PanelKit. Looking for a team to build with next.",
     },
+  ],
+
+  // The wavy "Experience." timeline on the home page, newest first (5 fits best)
+  experience: [
+    { when: "2025 – present", tag: "Current", title: "B.Tech CSE", org: "SRMIST, Kattankulathur", note: "Studying, shipping and hackathon-hopping." },
+    { when: "Mar – Dec 2026", tag: "Startup", title: "Co-founder & CTO", org: "EvoDoc", note: "Built the complete backend and pipeline. Pre-incubated at SRM BioNEST." },
+    { when: "Mar 2026", tag: "Top 4", title: "HackTrax 2.0", org: "Alexa Developers SRM", note: "Rank 4 out of hundreds of teams." },
+    { when: "Jan – Mar 2026", tag: "Grade O", title: "Gen AI Virtual Intern", org: "AICTE–EduSkills · AWS Academy", note: "10-week internship, graded Outstanding." },
+    { when: "Dec 2025", tag: "Organiser", title: "Confluence 1.0", org: "36-hour online hackathon", note: "Co-organised and mentored 100+ teams." },
   ],
 
   // Hackathons, newest first. kind: "win" (podium/top finish) | "event" (took part) | "host" (organised)
@@ -210,36 +225,25 @@ export const profile = {
     { title: "Smart Student Hub", note: "Verified student portfolios with faculty approval", stack: "TypeScript · React", url: "https://studenthub-tau.vercel.app" },
   ],
 
+  // "Tech Stack": three columns of chips. Chips listed in `strong` are highlighted.
   skills: [
     {
-      group: "Build",
-      items: [
-        { name: "React + TypeScript", note: "Killswitch, PanelKit and TaskOrbit" },
-        { name: "Node.js + Express", note: "PanelKit's API, in production on Vercel" },
-        { name: "Firebase & Supabase", note: "Auth, databases, storage, realtime" },
-        { name: "Flutter / Dart", note: "Splitsa, offline-first" },
-        { name: "C++ & Java", note: "GeoAttend's OOP backend, OOP coursework" },
-      ],
+      group: "Languages & Frameworks",
+      sub: "Typed front ends, APIs and apps",
+      items: ["TypeScript", "JavaScript", "React", "Node.js", "Express", "Vite", "Python", "Flutter", "Dart", "C++", "Java"],
+      strong: ["TypeScript", "React", "Node.js"],
     },
     {
-      group: "Go deep",
-      items: [
-        { name: "Solidity + Hardhat", note: "Killswitch's vault and circuit breakers" },
-        { name: "Python", note: "Killswitch's threat-analysis endpoints" },
-        { name: "Generative AI", note: "AICTE–EduSkills internship, AWS Academy" },
-        { name: "Computer vision", note: "MediaPipe + OpenCV at Heisen Hack" },
-        { name: "Security", note: "Tenant isolation and sanitising in PanelKit" },
-      ],
+      group: "Web3, AI & Vision",
+      sub: "Smart contracts, LLM heuristics, computer vision",
+      items: ["Solidity", "Hardhat", "wagmi", "FastAPI", "Generative AI", "MediaPipe", "OpenCV"],
+      strong: ["Solidity", "Generative AI"],
     },
     {
-      group: "Beyond code",
-      items: [
-        { name: "Founding", note: "Co-founded EvoDoc, SRM BioNEST" },
-        { name: "Organising", note: "Confluence 1.0, 100+ teams" },
-        { name: "Mentoring", note: "Mentored teams at Confluence 1.0" },
-        { name: "Hackathons", note: "Four and counting" },
-        { name: "Resilience", note: "Saw a startup wind down, kept building" },
-      ],
+      group: "Cloud, Data & Tools",
+      sub: "Auth, databases, deploys and security",
+      items: ["Firebase", "Firestore", "Supabase", "PostgreSQL", "SQLite", "Vercel", "Tailwind", "zod", "Git & GitHub"],
+      strong: ["Firebase", "Vercel"],
     },
   ],
 

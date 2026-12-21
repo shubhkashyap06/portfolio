@@ -13,6 +13,7 @@ export function buildSystemPrompt(profile = p) {
     startedCoding: profile.startedCoding,
     intro: profile.intro,
     journey: profile.journey,
+    experience: profile.experience,
     hackathons: profile.hackathons,
     projects: profile.projects.map(({ color, ...rest }) => rest),
     moreProjects: profile.moreProjects,
@@ -46,7 +47,7 @@ export function localReply(question) {
   if (has(q, "hackathon", "hack", "competition", "sih", "heisen", "hacktrax", "confluence", "won", "win"))
     return `${first} has done ${p.hackathons.length} hackathons: ${list(p.hackathons.map((h) => `${h.name} (${h.result})`))}. At Heisen Hack his team built an AI gym instructor with MediaPipe and OpenCV.`;
   if (has(q, "evodoc", "startup", "founder", "co-found", "cto", "company", "bionest", "fail"))
-    return `${first} co-founded EvoDoc as CTO (${evodoc?.when}), a healthtech startup aimed at better healthcare delivery in India. It was pre-incubated at BRC – SRM BioNEST, then wound down, and ${first} counts it as the experience he learned the most from.`;
+    return `${first} was co-founder and CTO of EvoDoc (${evodoc?.when}), a healthtech startup aimed at better healthcare delivery in India. He built its complete backend and pipeline, and it was pre-incubated at BRC – SRM BioNEST. He has since moved on, and counts it as the experience he learned the most from.`;
   if (has(q, "aws", "gen ai", "genai", "certif", "course", "virtual intern"))
     return `${first} c${p.assistantFacts[0].slice(1)}`;
   if (has(q, "intern", "hire", "open", "available", "availability", "job", "role", "join", "work with"))
@@ -54,9 +55,9 @@ export function localReply(question) {
   if (has(q, "study", "college", "university", "degree", "srm", "student", "education", "year"))
     return `${first} is studying ${p.education.degree} at ${p.education.school}.`;
   if (has(q, "stack", "skill", "tech", "language", "react", "python", "node", "tools", "solidity", "web3"))
-    return `Main tools: ${list(p.skills[0].items.map((s) => s.name))}. Going deeper on ${list(p.skills[1].items.slice(0, 3).map((s) => s.name))}.`;
+    return `Main tools: ${list(p.skills[0].items.slice(0, 6))}. Also ${list(p.skills[1].items.slice(0, 4))}, plus ${list(p.skills[2].items.slice(0, 4))}.`;
   if (has(q, "start", "8th", "begin", "journey", "story", "how long", "experience", "jee"))
-    return `${first} started coding in ${p.startedCoding.when}, prepared for JEE, joined SRM, went straight into hackathons, co-founded EvoDoc and is now building in the open. You can also ride the story in 3D further down the page.`;
+    return `${first} started coding in ${p.startedCoding.when}, prepared for JEE, joined SRM, went straight into hackathons, co-founded EvoDoc and is now building in the open. You can ride the whole story in 3D on the "World of ${first}" page (in the menu).`;
   if (has(q, "project", "built", "portfolio", "work", "github"))
     return `Featured: ${list(p.projects.map((x) => x.title))}. Also ${list(p.moreProjects.map((x) => x.title))}. Everything is on GitHub.`;
   if (has(q, "contact", "email", "reach", "linkedin", "call", "talk", "mail"))

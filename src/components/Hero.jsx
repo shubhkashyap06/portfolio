@@ -1,159 +1,169 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { profile } from "../data/profile.js";
-import { prefersReducedMotion, scrollToId, useTypewriter } from "../hooks";
-import Magnetic from "./Magnetic.jsx";
+import { prefersReducedMotion, scrollToId } from "../hooks";
+import { WORLD_URL } from "../lib/world.js";
 
-/** Your own profile.js rendered as code, used as the hero backdrop. */
-function useSource() {
-  return useMemo(() => {
-    const { assistant, assistantFacts, ...shown } = profile;
-    return `// src/data/profile.js\nexport const profile = ${JSON.stringify(shown, null, 2)
-      .replace(/"([a-zA-Z]+)":/g, "$1:")};\n\nexport default function Portfolio() {\n  return <Changelog entries={profile.journey} />;\n}\n`;
-  }, []);
-}
+/* The first screen and the About block are one pinned scene on laptops:
+   the big title scrolls away while the photo flips (rotateY) and glides into
+   the About layout. Phones and reduced-motion get the same content, unpinned. */
 
-/** Portrait card that tilts toward the pointer. Falls back to a monogram until /public/me.jpg exists. */
-function PhotoCard() {
-  const ref = useRef(null);
-  const [photoOk, setPhotoOk] = useState(Boolean(profile.photo));
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+const range = (p, a, b) => clamp((p - a) / (b - a));
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || prefersReducedMotion() || !window.matchMedia("(pointer: fine)").matches) return;
-    const move = (e) => {
-      const r = el.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      el.style.setProperty("--rx", `${(-py * 14).toFixed(2)}deg`);
-      el.style.setProperty("--ry", `${(px * 16).toFixed(2)}deg`);
-      el.style.setProperty("--gx", `${((px + 0.5) * 100).toFixed(1)}%`);
-      el.style.setProperty("--gy", `${((py + 0.5) * 100).toFixed(1)}%`);
-    };
-    const leave = () => {
-      el.style.setProperty("--rx", "0deg");
-      el.style.setProperty("--ry", "0deg");
-    };
-    el.addEventListener("pointermove", move);
-    el.addEventListener("pointerleave", leave);
-    return () => {
-      el.removeEventListener("pointermove", move);
-      el.removeEventListener("pointerleave", leave);
-    };
-  }, []);
-
-  return (
-    <figure className="hero-photo">
-      <div className="photo-tilt" ref={ref}>
-        {photoOk ? (
-          <img src={profile.photo} alt={`Portrait of ${profile.name}`} onError={() => setPhotoOk(false)} />
-        ) : (
-          <div className="photo-fallback" role="img" aria-label={profile.name}>
-            <span>{profile.initials}</span>
-          </div>
-        )}
-        <span className="photo-sheen" aria-hidden="true" />
-        <span className="badge-ver">{profile.journey.at(-1).version}</span>
-      </div>
-      <figcaption>{profile.role}, {profile.location}</figcaption>
-    </figure>
+/** "**bold** words" → highlighted spans */
+function Rich({ text }) {
+  return text.split(/(\*\*[^*]+\*\*)/).map((part, i) =>
+    part.startsWith("**") ? <b key={i}>{part.slice(2, -2)}</b> : <span key={i}>{part}</span>
   );
 }
 
-export default function Hero({ ready, onAsk }) {
-  const heroRef = useRef(null);
-  const source = useSource();
-  const typed = useTypewriter(profile.rotating);
+function Photo() {
+  const [ok, setOk] = useState(Boolean(profile.photo));
+  return ok ? (
+    <picture>
+      <source srcSet={profile.photo.replace(/\.jpe?g$/, ".webp")} type="image/webp" />
+      <img src={profile.photo} alt={`Portrait of ${profile.name}`} width="720" height="720" onError={() => setOk(false)} />
+    </picture>
+  ) : (
+    <div className="photo-fallback" role="img" aria-label={profile.name}><span>{profile.initials}</span></div>
+  );
+}
 
-  // Spotlight + glow follow the pointer (drift on their own when idle / on touch)
-  // and the layers separate as you scroll away.
-  useEffect(() => {
-    const el = heroRef.current;
-    // Touch screens skip the spotlight loop: it repaints a large masked layer every frame.
-    if (!el || prefersReducedMotion() || !window.matchMedia("(pointer: fine)").matches) return;
-    let tx = 0.5, ty = 0.4, x = 0.5, y = 0.4, lastMove = 0, id, visible = true;
-    const onMove = (e) => {
-      const r = el.getBoundingClientRect();
-      tx = (e.clientX - r.left) / r.width;
-      ty = (e.clientY - r.top) / r.height;
-      lastMove = performance.now();
-    };
-    const loop = (t) => {
-      if (t - lastMove > 2500) {
-        tx = 0.5 + Math.sin(t / 2600) * 0.32;
-        ty = 0.45 + Math.cos(t / 3400) * 0.28;
-      }
-      x += (tx - x) * 0.07;
-      y += (ty - y) * 0.07;
-      const s = Math.min(window.scrollY, window.innerHeight);
-      el.style.setProperty("--mx", `${(x * 100).toFixed(2)}%`);
-      el.style.setProperty("--my", `${(y * 100).toFixed(2)}%`);
-      el.style.setProperty("--s", s.toFixed(1));
-      if (visible) id = requestAnimationFrame(loop);
-    };
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      cancelAnimationFrame(id);
-      if (visible) id = requestAnimationFrame(loop);
-    });
-    io.observe(el);
-    el.addEventListener("pointermove", onMove);
-    return () => {
-      io.disconnect();
-      el.removeEventListener("pointermove", onMove);
-      cancelAnimationFrame(id);
-    };
+/** Faint code in the background, like an editor left open behind the title. */
+function useSource() {
+  return useMemo(() => {
+    const { assistant, assistantFacts, journey, moreProjects, ...shown } = profile;
+    return `// src/data/profile.js\nexport const profile = ${JSON.stringify(shown, null, 2).replace(/"([a-zA-Z]+)":/g, "$1:")};\n`;
   }, []);
+}
 
-  let i = 0;
+function usePinned() {
+  const q = "(min-width: 900px) and (min-height: 560px)";
+  const get = () => typeof window !== "undefined" && window.matchMedia(q).matches && !prefersReducedMotion();
+  const [pinned, setPinned] = useState(get);
+  useEffect(() => {
+    const mq = window.matchMedia(q);
+    const on = () => setPinned(get());
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return pinned;
+}
+
+export default function Hero({ ready }) {
+  const pinned = usePinned();
+  const source = useSource();
+  const sec = useRef(null);
+  const stage = useRef(null);
+  const start = useRef(null);
+  const slot = useRef(null);
+  const photo = useRef(null);
+  const a = profile.about;
+
+  // Scroll-driven scene (laptops only)
+  useLayoutEffect(() => {
+    if (!pinned) return;
+    const el = sec.current, st = stage.current, ph = photo.current;
+    let rects = null, raf = 0, last = -1;
+
+    const measure = () => {
+      const base = st.getBoundingClientRect();
+      const r = (n) => {
+        const b = n.getBoundingClientRect();
+        return { x: b.left - base.left, y: b.top - base.top, w: b.width, h: b.height };
+      };
+      // measure the landing spot without the About block's slide-in offset
+      const about = slot.current.parentElement;
+      about.style.transform = "none";
+      rects = { a: r(start.current), b: r(slot.current) };
+      about.style.transform = "";
+      ph.style.width = `${rects.b.w}px`;
+      ph.style.height = `${rects.b.h}px`;
+      last = -1;
+      tick();
+    };
+
+    const tick = () => {
+      raf = 0;
+      if (!rects) return;
+      const top = el.getBoundingClientRect().top;
+      const total = el.offsetHeight - window.innerHeight;
+      const p = clamp(-top / total);
+      if (Math.abs(p - last) < 0.0005) return;
+      last = p;
+      el.style.setProperty("--p", p.toFixed(4));
+      el.style.setProperty("--t1", range(p, 0, 0.42).toFixed(4)); // title leaves
+      el.style.setProperty("--t2", range(p, 0.12, 0.5).toFixed(4)); // corner tags leave
+      el.style.setProperty("--t3", range(p, 0.55, 0.9).toFixed(4)); // about arrives
+
+      const m = ease(range(p, 0.08, 0.78)); // photo travel
+      const { a: A, b: B } = rects;
+      const s = (A.w + (B.w - A.w) * m) / B.w;
+      // scale is around the centre (so the flip pivots on the middle), so offset the corner
+      const x = A.x + (B.x - A.x) * m - (B.w * (1 - s)) / 2;
+      const y = A.y + (B.y - A.y) * m - (B.h * (1 - s)) / 2;
+      const spin = Math.sin(Math.PI * range(p, 0.18, 0.78)); // 0 → edge-on → 0
+      ph.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s}) perspective(1200px) rotateY(${(-82 * spin).toFixed(2)}deg) rotateZ(${(3 * spin).toFixed(2)}deg)`;
+    };
+
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(st);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.fonts?.ready.then(measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [pinned]);
+
   return (
-    <section className={`hero ${ready ? "ready" : ""}`} id="top" ref={heroRef}>
-      <div className="hero-glow" aria-hidden="true" />
-      <div className="hero-code" aria-hidden="true">
-        <pre className="code-dim">{source}</pre>
-        <pre className="code-lit">{source}</pre>
-      </div>
+    <section ref={sec} className={`intro ${pinned ? "pinned" : "flat"} ${ready ? "ready" : ""}`} id="top">
+      <div className="intro-stage" ref={stage}>
+        <pre className="intro-code" aria-hidden="true">{source}</pre>
 
-      <div className="hero-inner">
-        <p className="hero-status"><span className="dot-live" />{profile.status}</p>
+        {/* ---- first screen ---- */}
+        <div className="intro-hero">
+          <h1 className="intro-title" aria-label={`${profile.heroTitle.join(" ")}, ${profile.name}`}>
+            <span className="it-line l1" aria-hidden="true"><span className="it-br">&lt;</span>{profile.heroTitle[0]}</span>
+            <span className="it-line l2" aria-hidden="true">{profile.heroTitle[1]}<span className="it-br">/&gt;</span></span>
+          </h1>
+          <div className="intro-start" ref={start}>{!pinned && <div className="intro-photo"><Photo /></div>}</div>
+          <p className="intro-year">©{new Date().getFullYear()}</p>
+          <p className="intro-tag">{profile.heroTag}</p>
+        </div>
 
-        <h1 className="hero-title" aria-label={profile.headline.join(" ")}
-          style={{ "--len": Math.max(...profile.headline.map((l) => l.length)) }}>
-          {profile.headline.map((line, li) => (
-            <span className={`hero-line hero-line-${li}`} key={li} aria-hidden="true">
-              {[...line].map((ch) => (
-                <span className="ch" style={{ "--i": i++ }} key={i}>{ch === " " ? " " : ch}</span>
-              ))}
-            </span>
-          ))}
-        </h1>
-
-        <div className="hero-bottom">
-          <div className="hero-copy">
-            <p className="hero-typed" aria-live="off">
-              <span className="brace">{"{ "}</span>
-              <span>{typed}</span>
-              <span className="caret" />
-              <span className="brace">{" }"}</span>
-            </p>
-            <p className="hero-intro">{profile.intro}</p>
-            <div className="hero-actions">
-              <Magnetic>
-                <button className="btn btn-solid" onClick={onAsk}>
-                  <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" /></svg>Ask my AI
-                </button>
-              </Magnetic>
-              <Magnetic>
-                <button className="btn btn-line" onClick={() => scrollToId("journey")}>See the journey</button>
-              </Magnetic>
+        {/* ---- about (the photo lands in .intro-slot) ---- */}
+        <div className="intro-about" id={pinned ? undefined : "about"}>
+          <div className="ia-left">
+            <h2 className="ia-hi">{a.greeting.replace(/\.$/, "")}<span>.</span></h2>
+            <p className="ia-sub">{a.sub}</p>
+            <div className="ia-now">
+              <p className="ia-label">{a.currently.label}</p>
+              {a.currently.lines.map((l, i) => <p key={l} className={i === 0 ? "strong" : ""}>{l}</p>)}
             </div>
           </div>
-          <PhotoCard />
+          <div className="intro-slot" ref={slot} aria-hidden="true" />
+          <div className="ia-right">
+            <p className="ia-bio"><Rich text={a.bio} /></p>
+            <p className="ia-status"><span className="dot-live" />{profile.status}</p>
+            <div className="ia-actions">
+              <button className="btn-box" onClick={() => scrollToId("work")}>
+                Explore projects
+                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
+              </button>
+              <a className="ia-world" href={WORLD_URL}>Ride through my world →</a>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <button className="scroll-cue" onClick={() => scrollToId("journey")} aria-label="Scroll to journey">
-        <span />
-      </button>
+        {pinned && <div className="intro-photo float" ref={photo}><Photo /></div>}
+      </div>
+      {/* where "About" links land: the end of the pinned scene, when the photo has arrived */}
+      {pinned && <span id="about" className="intro-anchor" aria-hidden="true" />}
     </section>
   );
 }

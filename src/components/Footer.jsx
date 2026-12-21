@@ -1,8 +1,9 @@
 import { profile } from "../data/profile.js";
 import { goSection, Link } from "../lib/router.jsx";
+import { WORLD_URL } from "../lib/world.js";
 import "./scene/shubh-footer.js"; // defines <shubh-footer>
 
-const LINKS = { journey: "Journey", ride: "3D ride", hackathons: "Hackathons", work: "Work", skills: "Toolbox", contact: "Contact" };
+const LINKS = { about: "About", skills: "Skills", work: "Projects", experience: "Experience", contact: "Contact" };
 
 export default function Footer() {
   return (
@@ -11,13 +12,14 @@ export default function Footer() {
         <div className="footer-top">
           <div>
             <p className="footer-brand">{profile.name}.</p>
-            <p className="muted">{profile.role}</p>
+            <p className="muted">{profile.about.sub}</p>
           </div>
           <nav className="footer-links" aria-label="Footer">
             {Object.entries(LINKS).map(([id, label]) => (
               <button key={id} onClick={() => goSection(id)}>{label}</button>
             ))}
             <Link to="/projects">All projects</Link>
+            <a href={WORLD_URL}>World of {profile.firstName}</a>
           </nav>
           <div className="footer-meta">
             <a href={`mailto:${profile.email}`}>{profile.email}</a>

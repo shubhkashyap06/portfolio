@@ -16,7 +16,6 @@ export function buildSystemPrompt(profile = p) {
     experience: profile.experience,
     hackathons: profile.hackathons,
     projects: profile.projects.map(({ color, ...rest }) => rest),
-    moreProjects: profile.moreProjects,
     skills: profile.skills,
     extra: profile.assistantFacts,
   };
@@ -59,7 +58,7 @@ export function localReply(question) {
   if (has(q, "start", "8th", "begin", "journey", "story", "how long", "experience", "jee"))
     return `${first} started coding in ${p.startedCoding.when}, prepared for JEE, joined SRM, went straight into hackathons, co-founded EvoDoc and is now building in the open. You can ride the whole story in 3D on the "World of ${first}" page (in the menu).`;
   if (has(q, "project", "built", "portfolio", "work", "github"))
-    return `Featured: ${list(p.projects.map((x) => x.title))}. Also ${list(p.moreProjects.map((x) => x.title))}. Everything is on GitHub.`;
+    return `${first}'s projects: ${list(p.projects.map((x) => x.title))}. Each has its own page with the full story.`;
   if (has(q, "contact", "email", "reach", "linkedin", "call", "talk", "mail"))
     return `Email ${p.email}, or find ${first} on ${list(p.socials.map((s) => s.label))}.`;
   if (has(q, "where", "location", "based", "remote", "relocat", "live"))

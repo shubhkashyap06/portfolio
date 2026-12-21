@@ -4,7 +4,6 @@ import { prefersReducedMotion, useClock, useScrollProgress } from "../hooks";
 import { Link } from "../lib/router.jsx";
 import { addressOf, initialsOf, primaryLink, projects } from "../lib/projects.js";
 import ProjectMedia from "./ProjectMedia.jsx";
-import MoreBuilds from "./MoreBuilds.jsx";
 import SplitHeading from "./SplitHeading.jsx";
 
 const CYCLE_MS = 7000;
@@ -154,7 +153,6 @@ export default function MacScreen() {
             </button>
           ))}
         </div>
-        <MoreBuilds />
       </div>
     </section>
   );

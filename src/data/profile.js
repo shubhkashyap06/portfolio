@@ -217,13 +217,6 @@ export const profile = {
     },
   ],
 
-  // Smaller builds, shown as a list under the featured work
-  moreProjects: [
-    { title: "Splitsa", note: "Offline-first expense splitting with insights", stack: "Flutter · Dart", url: "https://github.com/shubhkashyap06/Splitsa" },
-    { title: "ispeak.in", note: "Mental-health platform, built with EvoDev-WWorks", stack: "HTML · CSS · JS", url: "https://ispeakin.vercel.app" },
-    { title: "GeoAttend", note: "Geofenced attendance with a C++ OOP REST backend", stack: "C++ · Crow · SQLite", url: "https://geoattend-theta.vercel.app" },
-    { title: "Smart Student Hub", note: "Verified student portfolios with faculty approval", stack: "TypeScript · React", url: "https://studenthub-tau.vercel.app" },
-  ],
 
   // "Tech Stack": three columns of chips. Chips listed in `strong` are highlighted.
   skills: [
@@ -251,7 +244,6 @@ export const profile = {
   assistantFacts: [
     "Completed the 10-week AICTE–EduSkills Gen AI Virtual Internship (Jan–Mar 2026), curriculum by AWS Academy, with an O (Outstanding) grade.",
     "Attended the FounderX Global Startup Summit at IIT Madras Research Park in January 2026.",
-    "Also built ispeak.in with EvoDev-WWorks, Splitsa, GeoAttend and Smart Student Hub.",
   ],
 
   assistant: {

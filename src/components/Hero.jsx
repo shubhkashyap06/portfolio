@@ -33,7 +33,7 @@ function Photo() {
 /** Code behind the title, like an editor left open: profile data plus the page itself. */
 function useSource() {
   return useMemo(() => {
-    const { assistant, assistantFacts, journey, moreProjects, about, projects, ...shown } = profile;
+    const { assistant, assistantFacts, journey, about, projects, ...shown } = profile;
     const data = JSON.stringify(shown, null, 2).replace(/"([a-zA-Z]+)":/g, "$1:");
     const work = profile.projects.map((x) => `  { slug: "${x.slug}", title: "${x.title}", stack: [${x.stack.slice(0, 4).map((t) => `"${t}"`).join(", ")}], status: "${x.status}" },`).join("\n");
     const jsx = `export default function Portfolio() {

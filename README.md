@@ -4,7 +4,7 @@ My portfolio: a React + Vite site, kept short on purpose, with a 3D world to rid
 
 - **Intro**: a big `< FULL-STACK DEVELOPER />` title over faint code. As you scroll, the title rises away and my photo flips edge-on and lands in the **About** layout ("Hi, I'm Shubh."). On phones the same content is shown without the pinned scroll.
 - **Tech Stack**: three staggered columns of chips; the strongest tools are highlighted
-- **Selected work**: Killswitch, PanelKit and TaskOrbit on a MacBook mockup (PanelKit with its demo video), each with its own page at `/projects/<slug>`, plus smaller builds
+- **Selected work**: Killswitch, PanelKit and TaskOrbit on a MacBook mockup (PanelKit with its demo video), each with its own page at `/projects/<slug>`
 - **Experience**: a wavy timeline that draws itself (EvoDoc, HackTrax 2.0, the Gen AI internship, Confluence 1.0, SRM), with all hackathon results underneath
 - **Let's talk**: email with a copy button, socials, and a form that prepares an email
 - **Ask your AI how I'd fit**: one click sends an honest question about me to ChatGPT or Claude
@@ -66,7 +66,6 @@ Use `vercel dev` instead of `npm run dev` to try the real AI locally.
 | `src/components/Contact.jsx` | "Let's talk." |
 | `src/components/Nav.jsx` | Top pill and side menu |
 | `src/components/MacScreen.jsx` | MacBook mockup with a dock of projects |
-| `src/components/MoreBuilds.jsx` | List of smaller projects |
 | `src/pages/ProjectPage.jsx`, `ProjectsPage.jsx` | Project pages |
 | `src/components/AskAI.jsx`, `src/lib/assistant.js`, `api/chat.js` | The AI assistant |
 | `src/components/FitCheck.jsx` | "Ask your AI how I'd fit" (ChatGPT and Claude buttons) |

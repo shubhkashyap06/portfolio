@@ -641,7 +641,12 @@ html { overflow-x: clip; }
   .ride-tip { display: none; }
 }
 @media (max-width: 560px) {
-  .section { padding: clamp(40px, 11vw, 60px) 0; }
+  .section { padding: clamp(30px, 8vw, 40px) 0; }
+  .stack-head, .exp-head, .work .sec-head { margin-bottom: 22px; }
+  .stack-cols { gap: 26px; }
+  .stack-sub { margin: 8px 0 14px; }
+  .exp-track li { padding-bottom: 22px; }
+  .mac-caption { margin-top: 24px; }
   .hack-stats > div { padding-right: 10px; }
   .hack-stats > div:nth-child(even) { padding-left: 14px; }
   .hack-kind { font-size: 3rem; }
@@ -895,18 +900,29 @@ html { overflow-x: clip; }
 
 /* phones: same story, stacked */
 @media (max-width: 899px) {
-  .intro { --F: min(11.6vw, 15svh); --pw: min(62vw, 300px, calc(42svh / 1.15)); }
-  .intro-title { top: 16svh; }
+  /* title, tag and photo sit together as one centred block; the hero is only as tall as that block needs */
+  .intro {
+    --F: min(11.6vw, 15svh);
+    --pw: max(150px, min(78vw, 340px, calc((100svh - 1.9 * var(--F) - 210px) / 1.15)));
+    --comp: calc(1.9 * var(--F) + 40px + var(--pw) * 1.15);
+    --ct: calc(50% - var(--comp) / 2 + 24px);   /* +24px: room for the nav pill */
+  }
+  .intro-hero { height: min(100svh, calc(var(--comp) + 230px)); min-height: 0; }
+  /* let the faint code run on under the hero, through the space where the photo lands, and fade out */
+  .intro-hero { overflow: visible; }
+  .intro-code { bottom: auto; height: calc(100% + 28px + var(--pw) * 1.15); -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+  .intro-title { top: var(--ct); }
+  .intro-start { top: calc(var(--ct) + 1.9 * var(--F) + 40px); bottom: auto; }
   .it-line.l1 { margin-left: -0.35em; }
   .it-line.l2 { margin-left: 0.2em; }
-  .intro-tag { bottom: auto; top: calc(16svh + 1.9 * var(--F)); left: 0; right: 0; text-align: center; white-space: normal; font-size: 0.76rem; padding: 0 var(--pad); }
+  .intro-tag { bottom: auto; top: calc(var(--ct) + 1.82 * var(--F)); left: 0; right: 0; text-align: center; white-space: normal; font-size: 0.76rem; padding: 0 var(--pad); }
   .intro.motion .intro-tag { transform: none; }
   .intro-about {
     grid-template-columns: 1fr; grid-template-areas: "slot" "left" "right"; min-height: 0;
-    gap: 26px; padding-top: 84px; padding-bottom: 8px; align-content: start;
+    gap: 22px; padding-top: 28px; padding-bottom: 0; align-content: start;
   }
   .ia-left { grid-area: left; }
-  .intro-slot { grid-area: slot; width: min(70vw, 320px, calc(46svh / 1.15)); justify-self: start; }
+  .intro-slot { grid-area: slot; width: min(72vw, 320px, calc(46svh / 1.15)); justify-self: start; }
   .ia-right { grid-area: right; }
   .intro.flat .intro-about { grid-template-columns: 1fr; grid-template-areas: "left" "right"; }
   .ia-hi { font-size: clamp(2.6rem, 11vw, 3.6rem); }

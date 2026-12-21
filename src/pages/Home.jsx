@@ -7,7 +7,7 @@ import Experience from "../components/Experience.jsx";
 import Contact from "../components/Contact.jsx";
 
 // Short on purpose: intro → stack → work → experience → contact.
-// The full story lives in the 3D "World of Shubh" page (public/journey).
+// The full story lives in the "World of Shubh" race (public/journey).
 export default function Home({ ready }) {
   useEffect(() => {
     document.title = `${profile.name} — ${profile.about.sub.replace(/\.$/, "")}`;

@@ -1,6 +1,6 @@
 # Shubh Kashyap — portfolio
 
-My portfolio: a React + Vite site, kept short on purpose, with a 3D world to ride through.
+My portfolio: a React + Vite site, kept short on purpose, with a race through my story.
 
 - **Intro**: a big `< FULL-STACK DEVELOPER />` title over faint code. As you scroll, the title rises away and my photo flips edge-on and lands in the **About** layout ("Hi, I'm Shubh."). On phones the same content is shown without the pinned scroll.
 - **Tech Stack**: three staggered columns of chips; the strongest tools are highlighted
@@ -8,10 +8,10 @@ My portfolio: a React + Vite site, kept short on purpose, with a 3D world to rid
 - **Experience**: a wavy timeline that draws itself (EvoDoc, HackTrax 2.0, the Gen AI internship, Confluence 1.0, SRM), with all hackathon results underneath
 - **Let's talk**: email with a copy button, socials, and a form that prepares an email
 - **Ask your AI how I'd fit**: one click sends an honest question about me to ChatGPT or Claude
-- **World of Shubh** (`/journey/index.html`): a WebGL mountain road through my story, from 8th class to EvoDoc and what's next. It's its own page, linked from the menu, the About block and the footer.
+- **World of Shubh** (`/journey/index.html`): race me over four laps while I tell my story in anime-style dialogue, one chapter per lap: where it started, SRM and hackathons, EvoDoc, and what I'm building now. The scenery changes every lap (hometown, SRM campus, startup city at night, coast road at sunset). It's its own page, linked from the menu, the About block and the footer.
 - A side menu, light/dark mode (charcoal by default), an **Ask AI** assistant and an animated footer scene
 
-No 3D library: the ride is plain WebGL in one file, and its code only loads when someone starts it.
+No game library: the race is plain canvas in one file, and its code only loads when someone opens it.
 
 ## Run it
 
@@ -26,14 +26,14 @@ npm run build      # production build in dist/
 | What | Where |
 | --- | --- |
 | Everything on the site and everything the AI knows | `src/data/profile.js` |
-| The 3D ride's text, hackathon boards and links | `CONFIG` and `STATIONS` near the top of the script in `public/journey/index.html` |
+| The race's story lines, roadside boards and links | `CONFIG`, `CHAPTERS`, `STOPS` and `LINES` at the top of the script in `public/journey/index.html` |
 | Colours and fonts | tokens at the top of `src/styles/global.css` |
 | Footer scene copy | `CONFIG` in `src/components/scene/shubh-footer.js` |
 
 Optional extras in `profile.js`:
 
 - **Photo**: `public/me.jpg` and `public/me.webp` (square, black and white). Replace both to change it.
-- **Résumé**: put `resume.pdf` in `public/` and set `resume: "/resume.pdf"`. The Résumé link appears on its own. In the ride, set `links.resume` too.
+- **Résumé**: put `resume.pdf` in `public/` and set `resume: "/resume.pdf"`. The Résumé link appears on its own.
 - **Demo videos**: see `public/videos/README.txt`. Or set `youtube: "VIDEO_ID"` on a project.
 - **Live link**: set `live` on a project. Without one, its buttons point to the GitHub repo.
 
@@ -42,7 +42,7 @@ Optional extras in `profile.js`:
 1. Import this repo at vercel.com → **Add New Project**. Vercel detects Vite on its own.
 2. Deploy. Add a custom domain under **Settings → Domains** if you like.
 
-`vercel.json` sends every route to the React app except `/api/*` and `/journey/*`, so deep links like `/projects/killswitch` work and the ride is served as its own page at `/journey/index.html`.
+`vercel.json` sends every route to the React app except `/api/*` and `/journey/*`, so deep links like `/projects/killswitch` work and the race is served as its own page at `/journey/index.html`.
 
 ### Turn on the real AI assistant (optional)
 
@@ -69,14 +69,14 @@ Use `vercel dev` instead of `npm run dev` to try the real AI locally.
 | `src/pages/ProjectPage.jsx`, `ProjectsPage.jsx` | Project pages |
 | `src/components/AskAI.jsx`, `src/lib/assistant.js`, `api/chat.js` | The AI assistant |
 | `src/components/FitCheck.jsx` | "Ask your AI how I'd fit" (ChatGPT and Claude buttons) |
-| `public/journey/index.html` | The 3D ride (one self-contained file) |
+| `public/journey/index.html` | The race (one self-contained file) |
 | `src/hooks/index.js` | Smooth scroll (Lenis), in-view, scroll progress, theme, clock, typewriter |
 
 Motion respects the visitor's "reduce motion" setting. On touch screens the hover-only effects are switched off, so phones only run what they need.
 
-## Ride controls
+## Race controls
 
-- Laptop: → or D for gas, ← or A to brake, R to restart
-- Phone: GAS and BRAKE pedals on screen
-- "Start the ride" runs autopilot through the whole story in about two minutes
-- "Quality: High / Light" toggles a lighter mode. Phones start in Light, and laptops drop to Light if the frame rate is low.
+- Laptop: ↑ or W to accelerate, ↓ or S to brake, ← → or A D to steer, Enter skips a line of dialogue, C toggles autopilot, Esc goes back to the portfolio
+- Phone: hold ◀ ▶ to steer (the car accelerates by itself), BRAKE to slow down, tap the speech box to skip a line
+- "Autopilot" drives the whole race; steer at any time to take over
+- Shubh's car stays with you at any speed, so the story never runs ahead of you. Crashing slows you down but never counts as a lap.

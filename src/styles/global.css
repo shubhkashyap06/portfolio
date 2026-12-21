@@ -898,7 +898,7 @@ html { overflow-x: clip; }
 .intro.flat .it-line.l2 { margin-left: 0.2em; }
 .intro.flat .intro-start { width: min(62vw, 300px); }
 .intro.flat .intro-year { bottom: 18px; }
-.intro.flat .intro-tag { bottom: 22px; max-width: 46%; text-align: right; }
+.intro.flat .intro-tag { bottom: auto; top: calc(16svh + 2.05 * min(11.6vw, 15svh)); left: 0; right: 0; max-width: none; text-align: center; }
 .intro.flat .intro-about { grid-template-columns: 1fr; padding-top: clamp(64px, 12vw, 96px); padding-bottom: 12px; }
 .intro.flat .intro-slot { display: none; }
 .intro.flat .ia-bio { max-width: 32ch; }

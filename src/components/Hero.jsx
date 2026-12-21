@@ -132,7 +132,6 @@ export default function Hero({ ready }) {
             <span className="it-line l2" aria-hidden="true">{profile.heroTitle[1]}<span className="it-br">/&gt;</span></span>
           </h1>
           <div className="intro-start" ref={start}>{!pinned && <div className="intro-photo"><Photo /></div>}</div>
-          <p className="intro-year">©{new Date().getFullYear()}</p>
           <p className="intro-tag">{profile.heroTag}</p>
         </div>
 

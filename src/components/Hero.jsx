@@ -218,7 +218,10 @@ export default function Hero({ ready }) {
               Explore projects
               <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
             </button>
-            <a className="ia-world" href={WORLD_URL}>Ride through my world →</a>
+            <a className="ia-world" href={WORLD_URL}>
+              <svg className="flag" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 15V1.5" /><rect x="3.5" y="2" width="3" height="3" /><rect x="9.5" y="2" width="3" height="3" /><rect x="6.5" y="5" width="3" height="3" /><path d="M3.5 2h9v6h-9" className="edge" /></svg>
+              Race me through my story <span className="new">new</span>
+            </a>
           </div>
         </div>
       </div>

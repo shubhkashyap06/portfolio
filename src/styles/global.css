@@ -855,6 +855,12 @@ html { overflow-x: clip; }
 .ia-actions .btn-box { padding: clamp(10px, 1vw, 16px) clamp(14px, 1.2vw, 22px); font-size: clamp(0.86rem, 1vw, 1.1rem); border-radius: 6px; }
 .ia-world { font-size: 0.88rem; font-weight: 600; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: border-color 0.2s, color 0.2s; }
 .ia-world:hover { color: var(--ink); border-color: var(--ink); }
+.ia-world { display: inline-flex; align-items: center; gap: 8px; }
+.ia-world .flag { width: 15px; height: 15px; flex: none; fill: currentColor; stroke: currentColor; stroke-width: 1.2; transform-origin: 3px 15px; transition: transform 0.35s cubic-bezier(.2,.8,.2,1); }
+.ia-world .flag rect { stroke: none; }
+.ia-world .flag .edge { fill: none; stroke-width: 1; }
+.ia-world:hover .flag { transform: rotate(-8deg); }
+.ia-world .new { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 6px 1px; }
 
 /* boxy light button, like the reference */
 .btn-box {
@@ -958,6 +964,7 @@ html { overflow-x: clip; }
 .exp-track h3 { font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.12; letter-spacing: -0.02em; font-weight: 650; margin-top: 6px; }
 .exp-org { font-size: 0.8rem; font-weight: 600; color: var(--ink-2); margin-top: 8px; }
 .exp-note { font-size: 0.78rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+.exp-note strong { color: var(--ink); font-weight: 600; }
 .exp-hacks { display: flex; align-items: baseline; gap: 14px 22px; flex-wrap: wrap; margin-top: clamp(32px, 4vw, 52px); padding-top: 20px; border-top: 1px solid var(--line); }
 .exp-hacks > p { font-size: 0.8rem; color: var(--muted); }
 .exp-hacks ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }

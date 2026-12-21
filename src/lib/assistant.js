@@ -164,9 +164,13 @@ export function localReply(question) {
   if (hasAny(q, ["skill", "skills", "stack", "tech", "technologies", "languages", "tools", "frameworks", "know"]))
     return p.skills.map((g) => `**${g.group}:** ${list(g.items)}`).join("\n");
 
+  // entrance rank
+  if (hasAny(q, ["rank", "srmjee", "srmjeee", "entrance", "air"]))
+    return `${first} got into SRM with **${p.education.entrance}**.`;
+
   // education
   if (hasAny(q, ["study", "studies", "studying", "college", "university", "degree", "srm", "srmist", "student", "education", "btech", "b.tech", "cse", "year", "semester"]))
-    return `${first} is studying ${p.education.degree} at ${p.education.school}, Chennai (2025 – present).`;
+    return `${first} is studying ${p.education.degree} at ${p.education.school}, Chennai (2025 – present). He got in with ${p.education.entrance}.`;
   if (hasAny(q, ["cgpa", "gpa", "marks", "grades", "percentage"]))
     return `His grades aren't listed on the site. The one grade here: an O (Outstanding) in the AICTE–EduSkills Gen AI internship. Ask him at [${p.email}](mailto:${p.email}).`;
 
@@ -174,9 +178,9 @@ export function localReply(question) {
   if (hasAny(q, ["experience", "timeline", "history", "career", "background"]))
     return p.experience.map((e) => `· ${e.when}: ${e.title}, ${e.org}`).join("\n");
   if (hasAny(q, ["start", "started", "8th", "begin", "began", "journey", "story", "jee", "how long", "first"]))
-    return `${first} wrote his first line of code in ${p.startedCoding.when}, prepared for JEE, joined SRM, went straight into hackathons, co-founded EvoDoc and is now building in the open. Ride the whole story in 3D: [World of ${first}](${WORLD_URL}).`;
-  if (hasAny(q, ["world", "3d", "ride", "game", "bike"]))
-    return `The [World of ${first}](${WORLD_URL}) is a 3D mountain-road ride through his story: it climbs when things went well and drops when they didn't.`;
+    return `${first} wrote his first line of code in ${p.startedCoding.when}, prepared for JEE, joined SRM, went straight into hackathons, co-founded EvoDoc and is now building in the open. He tells the whole story while you race him: [World of ${first}](${WORLD_URL}).`;
+  if (hasAny(q, ["world", "3d", "ride", "game", "race", "racing", "car"]))
+    return `The [World of ${first}](${WORLD_URL}) is a car race against ${first}: four laps, one chapter of his story per lap, told in anime-style dialogue while the scenery changes from his hometown to SRM, a startup city at night and a coast road.`;
 
   // location
   if (hasAny(q, ["where", "location", "based", "live", "lives", "city", "remote", "relocat", "india", "chennai"]))

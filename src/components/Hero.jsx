@@ -30,11 +30,29 @@ function Photo() {
   );
 }
 
-/** Faint code in the background, like an editor left open behind the title. */
+/** Code behind the title, like an editor left open: profile data plus the page itself. */
 function useSource() {
   return useMemo(() => {
-    const { assistant, assistantFacts, journey, moreProjects, ...shown } = profile;
-    return `// src/data/profile.js\nexport const profile = ${JSON.stringify(shown, null, 2).replace(/"([a-zA-Z]+)":/g, "$1:")};\n`;
+    const { assistant, assistantFacts, journey, moreProjects, about, projects, ...shown } = profile;
+    const data = JSON.stringify(shown, null, 2).replace(/"([a-zA-Z]+)":/g, "$1:");
+    const work = profile.projects.map((x) => `  { slug: "${x.slug}", title: "${x.title}", stack: [${x.stack.slice(0, 4).map((t) => `"${t}"`).join(", ")}], status: "${x.status}" },`).join("\n");
+    const jsx = `export default function Portfolio() {
+  return (
+    <main>
+      <Intro title="SOFTWARE ENGINEER" photo="/me.jpg" />
+      <About name="${profile.name}" role="${profile.about.sub}" />
+      <section id="skills">
+        {profile.skills.map(({ group, items }) => (
+          <Column key={group} title={group} chips={items} />
+        ))}
+      </section>
+      <MacScreen projects={projects} />
+      <Experience items={profile.experience} />
+      <Contact email="${profile.email}" />
+    </main>
+  );
+}`;
+    return `// src/data/profile.js\nexport const profile = ${data};\n\nexport const projects = [\n${work}\n];\n\n${jsx}\n`;
   }, []);
 }
 
@@ -54,7 +72,7 @@ function TypedTag({ text, on }) {
 }
 
 function useMotion() {
-  const q = "(min-width: 900px) and (min-height: 560px)";
+  const q = "(min-height: 480px)";
   const get = () => typeof window !== "undefined" && window.matchMedia(q).matches && !prefersReducedMotion();
   const [on, setOn] = useState(get);
   useEffect(() => {
@@ -66,9 +84,9 @@ function useMotion() {
   return on;
 }
 
-/* Laptops: the page scrolls normally (the title scrolls away), while the photo holds its
-   place on screen, makes one full turn, and lands in the About block as it arrives.
-   Phones and reduced motion: same content, photo simply sits in the first screen. */
+/* The page scrolls normally (the title scrolls away) while the photo holds its place on
+   screen, flips over once, and lands in the About block as it arrives. Laptops and phones
+   both get it (phones with a stacked About). Reduced motion: the photo just sits still. */
 export default function Hero({ ready }) {
   const motion = useMotion();
   const source = useSource();
@@ -78,6 +96,36 @@ export default function Hero({ ready }) {
   const about = useRef(null);
   const photo = useRef(null);
   const a = profile.about;
+
+  // Flashlight: the faint code behind the title lights up around the cursor (mouse only)
+  const hero = useRef(null);
+  useEffect(() => {
+    const el = hero.current;
+    if (!el || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let tx = -999, ty = -999, x = -999, y = -999, raf = 0, on = false;
+    const loop = () => {
+      x += (tx - x) * 0.18;
+      y += (ty - y) * 0.18;
+      el.style.setProperty("--mx", `${x.toFixed(1)}px`);
+      el.style.setProperty("--my", `${y.toFixed(1)}px`);
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.4 ? requestAnimationFrame(loop) : 0;
+    };
+    const move = (e) => {
+      const r = el.getBoundingClientRect();
+      tx = e.clientX - r.left;
+      ty = e.clientY - r.top;
+      if (!on) { x = tx; y = ty; on = true; el.classList.add("lit"); }
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
+    const leave = () => { on = false; el.classList.remove("lit"); };
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerleave", leave);
+    return () => {
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerleave", leave);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     if (!motion) return;
@@ -116,8 +164,8 @@ export default function Hero({ ready }) {
       const s = w / B.w;
       const x = vx - (B.w * (1 - s)) / 2;
       const y = sc + vy - (B.h * (1 - s)) / 2;
-      const spin = 360 * ease(range(p, 0.06, 0.96));
-      const tilt = Math.sin((Math.PI * spin) / 360) * 4;
+      const spin = 180 * ease(range(p, 0.06, 0.94)); // one flip; the back face shows the photo too
+      const tilt = Math.sin((Math.PI * spin) / 180) * 3;
       ph.style.transform = `translate3d(${x.toFixed(1)}px, ${(p >= 1 ? B.y - (B.h * (1 - s)) / 2 : y).toFixed(1)}px, 0) scale(${s.toFixed(4)}) perspective(1400px) rotateY(${spin.toFixed(2)}deg) rotateZ(${tilt.toFixed(2)}deg)`;
     };
 
@@ -137,8 +185,11 @@ export default function Hero({ ready }) {
   return (
     <section ref={sec} className={`intro ${motion ? "motion" : "flat"} ${ready ? "ready" : ""}`} id="top">
       {/* ---- first screen ---- */}
-      <div className="intro-hero">
-        <pre className="intro-code" aria-hidden="true">{source}</pre>
+      <div className="intro-hero" ref={hero}>
+        <div className="intro-code" aria-hidden="true">
+          <pre className="code-dim">{source}</pre>
+          <pre className="code-lit">{source}</pre>
+        </div>
         <h1 className="intro-title" aria-label={`${profile.heroTitle.join(" ")}, ${profile.name}`}>
           <span className="it-line l1" aria-hidden="true"><span className="it-br">&lt;</span>{profile.heroTitle[0]}</span>
           <span className="it-line l2" aria-hidden="true">{profile.heroTitle[1]}<span className="it-br">/&gt;</span></span>

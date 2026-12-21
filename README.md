@@ -1,14 +1,15 @@
 # Shubh Kashyap — portfolio
 
-My portfolio: a React + Vite site with a 3D ride through my story built in.
+My portfolio: a React + Vite site, kept short on purpose, with a 3D world to ride through.
 
-- **Hero** with my profile rendered as code, a cursor spotlight and a typewriter
-- **Changelog**: my journey as versioned releases, drawn as you scroll (a vertical rail on phones)
-- **The ride**: a WebGL mountain road where the height follows the story — 8th class → JEE → SRM → hackathons → EvoDoc → next station. It plays inside the page on laptops and tablets, opens full screen on phones, and pauses when you scroll away.
-- **Hackathons**: HackTrax 2.0 (Top 4), Heisen Hack 2025 (Top 20 of 600), Smart India Hackathon internal round, and Confluence 1.0, which I co-organised
-- **Selected work**: Killswitch, PanelKit and TaskOrbit on a MacBook mockup, each with its own page at `/projects/<slug>`, plus smaller builds
-- **Toolbox**, **contact form** (prepares an email), an **Ask AI** assistant, light/dark mode, and an animated footer scene
-- **Ask your AI how I'd fit**, just above the footer on every page: a visitor types their company and role, and one click opens ChatGPT or Claude with an honest question about me already filled in (it's also copied to the clipboard, just in case). The question is built from `profile.js`.
+- **Intro**: a big `< FULL-STACK DEVELOPER />` title over faint code. As you scroll, the title rises away and my photo flips edge-on and lands in the **About** layout ("Hi, I'm Shubh."). On phones the same content is shown without the pinned scroll.
+- **Tech Stack**: three staggered columns of chips; the strongest tools are highlighted
+- **Selected work**: Killswitch, PanelKit and TaskOrbit on a MacBook mockup (PanelKit with its demo video), each with its own page at `/projects/<slug>`, plus smaller builds
+- **Experience**: a wavy timeline that draws itself (EvoDoc, HackTrax 2.0, the Gen AI internship, Confluence 1.0, SRM), with all hackathon results underneath
+- **Let's talk**: email with a copy button, socials, and a form that prepares an email
+- **Ask your AI how I'd fit**: one click sends an honest question about me to ChatGPT or Claude
+- **World of Shubh** (`/journey/index.html`): a WebGL mountain road through my story, from 8th class to EvoDoc and what's next. It's its own page, linked from the menu, the About block and the footer.
+- A side menu, light/dark mode (charcoal by default), an **Ask AI** assistant and an animated footer scene
 
 No 3D library: the ride is plain WebGL in one file, and its code only loads when someone starts it.
 
@@ -31,7 +32,7 @@ npm run build      # production build in dist/
 
 Optional extras in `profile.js`:
 
-- **Photo**: put `me.jpg` (portrait, about 4:5) in `public/` and set `photo: "/me.jpg"`. Until then a monogram shows.
+- **Photo**: `public/me.jpg` and `public/me.webp` (square, black and white). Replace both to change it.
 - **Résumé**: put `resume.pdf` in `public/` and set `resume: "/resume.pdf"`. The Résumé link appears on its own. In the ride, set `links.resume` too.
 - **Demo videos**: see `public/videos/README.txt`. Or set `youtube: "VIDEO_ID"` on a project.
 - **Live link**: set `live` on a project. Without one, its buttons point to the GitHub repo.
@@ -59,10 +60,11 @@ Use `vercel dev` instead of `npm run dev` to try the real AI locally.
 | --- | --- |
 | `src/data/profile.js` | All the content |
 | `src/pages/Home.jsx` | Section order on the home page |
-| `src/components/Hero.jsx` | Headline, code backdrop, typewriter, photo card |
-| `src/components/Journey.jsx` | Changelog timeline |
-| `src/components/Ride.jsx` | Embeds the 3D ride, pauses it off-screen |
-| `src/components/Hackathons.jsx` | Hackathon stats and cards |
+| `src/components/Hero.jsx` | Intro title and the scroll scene where the photo flips into About |
+| `src/components/Skills.jsx` | Tech Stack columns |
+| `src/components/Experience.jsx` | Wavy experience timeline and hackathon results |
+| `src/components/Contact.jsx` | "Let's talk." |
+| `src/components/Nav.jsx` | Top pill and side menu |
 | `src/components/MacScreen.jsx` | MacBook mockup with a dock of projects |
 | `src/components/MoreBuilds.jsx` | List of smaller projects |
 | `src/pages/ProjectPage.jsx`, `ProjectsPage.jsx` | Project pages |

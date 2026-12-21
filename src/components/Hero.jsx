@@ -38,6 +38,21 @@ function useSource() {
   }, []);
 }
 
+/** "{{ /AI & FULL-STACK DEVELOPMENT }}" typed out once, then a blinking caret. */
+function TypedTag({ text, on }) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!on) return;
+    if (prefersReducedMotion()) return setN(text.length);
+    let i = 0;
+    const id = setInterval(() => { i += 1; setN(i); if (i >= text.length) clearInterval(id); }, 55);
+    return () => clearInterval(id);
+  }, [on, text]);
+  return (
+    <span aria-hidden="true">{"{{ /"}{text.slice(0, n)}<span className="tag-caret" />{" }}"}</span>
+  );
+}
+
 function usePinned() {
   const q = "(min-width: 900px) and (min-height: 560px)";
   const get = () => typeof window !== "undefined" && window.matchMedia(q).matches && !prefersReducedMotion();
@@ -132,7 +147,7 @@ export default function Hero({ ready }) {
             <span className="it-line l2" aria-hidden="true">{profile.heroTitle[1]}<span className="it-br">/&gt;</span></span>
           </h1>
           <div className="intro-start" ref={start}>{!pinned && <div className="intro-photo"><Photo /></div>}</div>
-          <p className="intro-tag">{profile.heroTag}</p>
+          <p className="intro-tag" aria-label={`{{ /${profile.heroTag} }}`}><TypedTag text={profile.heroTag} on={ready} /></p>
         </div>
 
         {/* ---- about (the photo lands in .intro-slot) ---- */}

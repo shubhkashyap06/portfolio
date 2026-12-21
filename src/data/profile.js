@@ -25,13 +25,13 @@ export const profile = {
   education: { degree: "B.Tech, Computer Science and Engineering", school: "SRM Institute of Science and Technology, Kattankulathur" },
 
   // The big first screen: title in two lines, wrapped in < ... />, plus the two corner tags
-  heroTitle: ["FULL-STACK", "DEVELOPER"],
-  heroTag: "{{ /WEB3, AI & FULL-STACK DEVELOPMENT }}",
+  heroTitle: ["SOFTWARE", "ENGINEER"],
+  heroTag: "AI & FULL-STACK DEVELOPMENT", // typed out inside {{ /… }}
 
   // The About block your photo flips into. Words in **double stars** are highlighted.
   about: {
-    greeting: "Hi, I'm Shubh.",
-    sub: "Full-stack developer & co-founder.",
+    greeting: "Hi, I’m Shubh.",
+    sub: "AI Engineer & Full‑Stack Developer.", // ‑ = non-breaking hyphen
     bio: "I build **full-stack products people actually use**, from a **headless CMS** running at a school in Patna to **AI-driven security** for DeFi vaults.",
     currently: { label: "Currently at", lines: ["SRM Institute of Science and Technology", "B.Tech, Computer Science and Engineering", "Chennai, India"] },
   },

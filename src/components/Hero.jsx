@@ -53,79 +53,78 @@ function TypedTag({ text, on }) {
   );
 }
 
-function usePinned() {
+function useMotion() {
   const q = "(min-width: 900px) and (min-height: 560px)";
   const get = () => typeof window !== "undefined" && window.matchMedia(q).matches && !prefersReducedMotion();
-  const [pinned, setPinned] = useState(get);
+  const [on, setOn] = useState(get);
   useEffect(() => {
     const mq = window.matchMedia(q);
-    const on = () => setPinned(get());
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
+    const f = () => setOn(get());
+    mq.addEventListener("change", f);
+    return () => mq.removeEventListener("change", f);
   }, []);
-  return pinned;
+  return on;
 }
 
+/* Laptops: the page scrolls normally (the title scrolls away), while the photo holds its
+   place on screen, makes one full turn, and lands in the About block as it arrives.
+   Phones and reduced motion: same content, photo simply sits in the first screen. */
 export default function Hero({ ready }) {
-  const pinned = usePinned();
+  const motion = useMotion();
   const source = useSource();
   const sec = useRef(null);
-  const stage = useRef(null);
   const start = useRef(null);
   const slot = useRef(null);
+  const about = useRef(null);
   const photo = useRef(null);
   const a = profile.about;
 
-  // Scroll-driven scene (laptops only)
   useLayoutEffect(() => {
-    if (!pinned) return;
-    const el = sec.current, st = stage.current, ph = photo.current;
-    let rects = null, raf = 0, last = -1;
+    if (!motion) return;
+    const el = sec.current, ph = photo.current;
+    let geo = null, raf = 0;
 
     const measure = () => {
-      const base = st.getBoundingClientRect();
+      const base = el.getBoundingClientRect();
       const r = (n) => {
         const b = n.getBoundingClientRect();
         return { x: b.left - base.left, y: b.top - base.top, w: b.width, h: b.height };
       };
-      // measure the landing spot without the About block's slide-in offset
-      const about = slot.current.parentElement;
-      about.style.transform = "none";
-      rects = { a: r(start.current), b: r(slot.current) };
-      about.style.transform = "";
-      ph.style.width = `${rects.b.w}px`;
-      ph.style.height = `${rects.b.h}px`;
-      last = -1;
+      const ab = about.current;
+      ab.classList.add("measuring");
+      geo = { A: r(start.current), B: r(slot.current), end: Math.max(1, ab.offsetTop) };
+      ab.classList.remove("measuring");
+      ph.style.width = `${geo.B.w}px`;
+      ph.style.height = `${geo.B.h}px`;
       tick();
     };
 
     const tick = () => {
       raf = 0;
-      if (!rects) return;
-      const top = el.getBoundingClientRect().top;
-      const total = el.offsetHeight - window.innerHeight;
-      const p = clamp(-top / total);
-      if (Math.abs(p - last) < 0.0005) return;
-      last = p;
+      if (!geo) return;
+      const { A, B, end } = geo;
+      const sc = clamp(-el.getBoundingClientRect().top, 0, 1e6); // how far into the section we've scrolled
+      const p = clamp(sc / end);
       el.style.setProperty("--p", p.toFixed(4));
-      el.style.setProperty("--t1", range(p, 0, 0.42).toFixed(4)); // title leaves
-      el.style.setProperty("--t2", range(p, 0.12, 0.5).toFixed(4)); // corner tags leave
-      el.style.setProperty("--t3", range(p, 0.55, 0.9).toFixed(4)); // about arrives
+      el.style.setProperty("--sc", sc.toFixed(1));
 
-      const m = ease(range(p, 0.08, 0.78)); // photo travel
-      const { a: A, b: B } = rects;
-      const s = (A.w + (B.w - A.w) * m) / B.w;
-      // scale is around the centre (so the flip pivots on the middle), so offset the corner
-      const x = A.x + (B.x - A.x) * m - (B.w * (1 - s)) / 2;
-      const y = A.y + (B.y - A.y) * m - (B.h * (1 - s)) / 2;
-      const spin = Math.sin(Math.PI * range(p, 0.18, 0.78)); // 0 → edge-on → 0
-      ph.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s}) perspective(1200px) rotateY(${(-82 * spin).toFixed(2)}deg) rotateZ(${(3 * spin).toFixed(2)}deg)`;
+      const m = ease(p);
+      // on-screen position goes from the hero spot to where the About slot sits once About is in view
+      const vx = A.x + (B.x - A.x) * m;
+      const vy = A.y + (B.y - end - A.y) * m;
+      const w = A.w + (B.w - A.w) * m;
+      const s = w / B.w;
+      const x = vx - (B.w * (1 - s)) / 2;
+      const y = sc + vy - (B.h * (1 - s)) / 2;
+      const spin = 360 * ease(range(p, 0.06, 0.96));
+      const tilt = Math.sin((Math.PI * spin) / 360) * 4;
+      ph.style.transform = `translate3d(${x.toFixed(1)}px, ${(p >= 1 ? B.y - (B.h * (1 - s)) / 2 : y).toFixed(1)}px, 0) scale(${s.toFixed(4)}) perspective(1400px) rotateY(${spin.toFixed(2)}deg) rotateZ(${tilt.toFixed(2)}deg)`;
     };
 
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
     measure();
     const ro = new ResizeObserver(measure);
-    ro.observe(st);
+    ro.observe(el);
     window.addEventListener("scroll", onScroll, { passive: true });
     document.fonts?.ready.then(measure);
     return () => {
@@ -133,51 +132,51 @@ export default function Hero({ ready }) {
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
     };
-  }, [pinned]);
+  }, [motion]);
 
   return (
-    <section ref={sec} className={`intro ${pinned ? "pinned" : "flat"} ${ready ? "ready" : ""}`} id="top">
-      <div className="intro-stage" ref={stage}>
+    <section ref={sec} className={`intro ${motion ? "motion" : "flat"} ${ready ? "ready" : ""}`} id="top">
+      {/* ---- first screen ---- */}
+      <div className="intro-hero">
         <pre className="intro-code" aria-hidden="true">{source}</pre>
-
-        {/* ---- first screen ---- */}
-        <div className="intro-hero">
-          <h1 className="intro-title" aria-label={`${profile.heroTitle.join(" ")}, ${profile.name}`}>
-            <span className="it-line l1" aria-hidden="true"><span className="it-br">&lt;</span>{profile.heroTitle[0]}</span>
-            <span className="it-line l2" aria-hidden="true">{profile.heroTitle[1]}<span className="it-br">/&gt;</span></span>
-          </h1>
-          <div className="intro-start" ref={start}>{!pinned && <div className="intro-photo"><Photo /></div>}</div>
-          <p className="intro-tag" aria-label={`{{ /${profile.heroTag} }}`}><TypedTag text={profile.heroTag} on={ready} /></p>
-        </div>
-
-        {/* ---- about (the photo lands in .intro-slot) ---- */}
-        <div className="intro-about" id={pinned ? undefined : "about"}>
-          <div className="ia-left">
-            <h2 className="ia-hi">{a.greeting.replace(/\.$/, "")}<span>.</span></h2>
-            <p className="ia-sub">{a.sub}</p>
-            <div className="ia-now">
-              <p className="ia-label">{a.currently.label}</p>
-              {a.currently.lines.map((l, i) => <p key={l} className={i === 0 ? "strong" : ""}>{l}</p>)}
-            </div>
-          </div>
-          <div className="intro-slot" ref={slot} aria-hidden="true" />
-          <div className="ia-right">
-            <p className="ia-bio"><Rich text={a.bio} /></p>
-            <p className="ia-status"><span className="dot-live" />{profile.status}</p>
-            <div className="ia-actions">
-              <button className="btn-box" onClick={() => scrollToId("work")}>
-                Explore projects
-                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
-              </button>
-              <a className="ia-world" href={WORLD_URL}>Ride through my world →</a>
-            </div>
-          </div>
-        </div>
-
-        {pinned && <div className="intro-photo float" ref={photo}><Photo /></div>}
+        <h1 className="intro-title" aria-label={`${profile.heroTitle.join(" ")}, ${profile.name}`}>
+          <span className="it-line l1" aria-hidden="true"><span className="it-br">&lt;</span>{profile.heroTitle[0]}</span>
+          <span className="it-line l2" aria-hidden="true">{profile.heroTitle[1]}<span className="it-br">/&gt;</span></span>
+        </h1>
+        <div className="intro-start" ref={start}>{!motion && <div className="intro-photo"><Photo /></div>}</div>
+        <p className="intro-tag" aria-label={`{{ /${profile.heroTag} }}`}><TypedTag text={profile.heroTag} on={ready} /></p>
       </div>
-      {/* where "About" links land: the end of the pinned scene, when the photo has arrived */}
-      {pinned && <span id="about" className="intro-anchor" aria-hidden="true" />}
+
+      {/* ---- about: the photo lands in .intro-slot ---- */}
+      <div className="intro-about" id="about" ref={about}>
+        <div className="ia-left">
+          <h2 className="ia-hi">{a.greeting.replace(/\.$/, "")}<span>.</span></h2>
+          <p className="ia-sub">{a.sub.replace(" & ", "\n& ")}</p>
+          <div className="ia-now">
+            <p className="ia-label">{a.currently.label}</p>
+            {a.currently.lines.map((l, i) => <p key={l} className={i === 0 ? "strong" : ""}>{l}</p>)}
+          </div>
+        </div>
+        <div className="intro-slot" ref={slot} aria-hidden="true" />
+        <div className="ia-right">
+          <p className="ia-bio"><Rich text={a.bio} /></p>
+          <p className="ia-status"><span className="dot-live" />{profile.status}</p>
+          <div className="ia-actions">
+            <button className="btn-box" onClick={() => scrollToId("work")}>
+              Explore projects
+              <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
+            </button>
+            <a className="ia-world" href={WORLD_URL}>Ride through my world →</a>
+          </div>
+        </div>
+      </div>
+
+      {motion && (
+        <div className="intro-photo float" ref={photo}>
+          <div className="face front"><Photo /></div>
+          <div className="face back" aria-hidden="true"><Photo /></div>
+        </div>
+      )}
     </section>
   );
 }

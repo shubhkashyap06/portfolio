@@ -30,7 +30,7 @@ export const profile = {
 
   // The About block your photo flips into. Words in **double stars** are highlighted.
   about: {
-    greeting: "Hi, I’m Shubh.",
+    greeting: "Hi, I’m Shubh Kashyap.",
     sub: "AI Engineer & Full‑Stack Developer.", // ‑ = non-breaking hyphen
     bio: "I build **full-stack products people actually use**, from a **headless CMS** running at a school in Patna to **AI-driven security** for DeFi vaults.",
     currently: { label: "Currently at", lines: ["SRM Institute of Science and Technology", "B.Tech, Computer Science and Engineering", "Chennai, India"] },

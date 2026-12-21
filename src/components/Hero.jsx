@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { profile } from "../data/profile.js";
-import { prefersReducedMotion, scrollToId } from "../hooks";
+import { prefersReducedMotion } from "../hooks";
 import { WORLD_URL } from "../lib/world.js";
+import { navigate } from "../lib/router.jsx";
 
 /* The first screen and the About block are one pinned scene on laptops:
    the big title scrolls away while the photo flips (rotateY) and glides into
@@ -213,7 +214,7 @@ export default function Hero({ ready }) {
           <p className="ia-bio"><Rich text={a.bio} /></p>
           <p className="ia-status"><span className="dot-live" />{profile.status}</p>
           <div className="ia-actions">
-            <button className="btn-box" onClick={() => scrollToId("work")}>
+            <button className="btn-box" onClick={() => navigate("/projects")}>
               Explore projects
               <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
             </button>

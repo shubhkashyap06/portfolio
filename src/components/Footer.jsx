@@ -2,10 +2,12 @@ import { profile } from "../data/profile.js";
 import { goSection, Link } from "../lib/router.jsx";
 import { WORLD_URL } from "../lib/world.js";
 import "./scene/shubh-footer.js"; // defines <shubh-footer>
+import ErrorRunner from "./ErrorRunner.jsx";
 
-const LINKS = { about: "About", skills: "Skills", work: "Projects", experience: "Experience", contact: "Contact" };
+const LINKS = { about: "About", skills: "Skills", experience: "Experience", contact: "Contact" };
 
-export default function Footer() {
+// variant "projects": the project pages get a playable footer instead of the animated scene
+export default function Footer({ variant = "home" }) {
   return (
     <footer className="footer">
       <div className="wrap">
@@ -18,7 +20,7 @@ export default function Footer() {
             {Object.entries(LINKS).map(([id, label]) => (
               <button key={id} onClick={() => goSection(id)}>{label}</button>
             ))}
-            <Link to="/projects">All projects</Link>
+            <Link to="/projects">Projects</Link>
             <a href={WORLD_URL}>World of {profile.firstName}</a>
           </nav>
           <div className="footer-meta">
@@ -30,8 +32,12 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Animated scene: poke the character for coffee. Try accent="#F5C518" for yellow glasses. */}
-      <shubh-footer accent="#111111" speed="1"></shubh-footer>
+      {variant === "projects" ? (
+        <ErrorRunner />
+      ) : (
+        /* Animated scene: poke the character for coffee. Try accent="#F5C518" for yellow glasses. */
+        <shubh-footer accent="#111111" speed="1"></shubh-footer>
+      )}
     </footer>
   );
 }

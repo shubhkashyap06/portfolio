@@ -2,18 +2,67 @@ import { useEffect, useRef, useState } from "react";
 import { profile } from "../data/profile.js";
 import { getReply } from "../lib/assistant.js";
 import { prefersReducedMotion } from "../hooks";
+import { navigate } from "../lib/router.jsx";
+import { shatterClose } from "../lib/shatter.js";
+
+/* Replies may contain [label](url) links and **bold**; `shown` reveals them as they type. */
+const TOKEN = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
+function parse(text) {
+  const out = [];
+  let i = 0;
+  for (const m of text.matchAll(TOKEN)) {
+    if (m.index > i) out.push({ t: text.slice(i, m.index) });
+    out.push(m[1] ? { t: m[1], href: m[2] } : { t: m[3], bold: true });
+    i = m.index + m[0].length;
+  }
+  if (i < text.length) out.push({ t: text.slice(i) });
+  return out;
+}
+const plainLength = (text) => parse(text).reduce((n, s) => n + s.t.length, 0);
+
+function Message({ text, shown, onInternal }) {
+  let left = shown ?? Infinity;
+  return parse(text).map((seg, i) => {
+    if (left <= 0) return null;
+    const t = seg.t.slice(0, left);
+    left -= seg.t.length;
+    if (seg.bold) return <b key={i}>{t}</b>;
+    if (!seg.href) return <span key={i}>{t}</span>;
+    const internal = seg.href.startsWith("/") && !seg.href.includes(".html");
+    return internal ? (
+      <a key={i} href={seg.href} onClick={(e) => { e.preventDefault(); onInternal(seg.href); }}>{t}</a>
+    ) : (
+      <a key={i} href={seg.href} target={seg.href.startsWith("mailto:") || seg.href.startsWith("/") ? undefined : "_blank"} rel="noreferrer">{t}</a>
+    );
+  });
+}
 
 export default function AskAI({ open, setOpen }) {
   const [messages, setMessages] = useState([{ role: "assistant", content: profile.assistant.greeting }]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [pastHero, setPastHero] = useState(false);
+  const [snap, setSnap] = useState(false);
+  const panelRef = useRef(null);
   const listRef = useRef(null);
   const inputRef = useRef(null);
 
+  // Close like the menu: letters fall, then the card shrinks away
+  const close = (after) => {
+    if (!open) return after?.();
+    shatterClose(panelRef.current, {
+      onDone: () => {
+        setSnap(true);
+        setOpen(false);
+        requestAnimationFrame(() => requestAnimationFrame(() => setSnap(false)));
+        after?.();
+      },
+    });
+  };
+
   useEffect(() => {
     if (open) setTimeout(() => inputRef.current?.focus(), 250);
-    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const onKey = (e) => e.key === "Escape" && open && close();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open, setOpen]);
@@ -41,14 +90,15 @@ export default function AskAI({ open, setOpen }) {
     const reply = await getReply(history);
     setBusy(false);
 
-    // Type the reply out
+    // Type the reply out (links and bold appear as they're reached)
+    const total = plainLength(reply);
     if (prefersReducedMotion()) return setMessages([...history, { role: "assistant", content: reply }]);
     let n = 0;
-    setMessages([...history, { role: "assistant", content: "" }]);
+    setMessages([...history, { role: "assistant", content: reply, shown: 0 }]);
     const id = setInterval(() => {
-      n = Math.min(reply.length, n + 3);
-      setMessages([...history, { role: "assistant", content: reply.slice(0, n) }]);
-      if (n >= reply.length) clearInterval(id);
+      n = Math.min(total, n + 3);
+      setMessages([...history, { role: "assistant", content: reply, shown: n >= total ? undefined : n }]);
+      if (n >= total) clearInterval(id);
     }, 16);
   };
 
@@ -61,23 +111,25 @@ export default function AskAI({ open, setOpen }) {
         <span className="fab-label">Ask AI</span>
       </button>
 
-      <div className={`ask-panel ${open ? "open" : ""}`} role="dialog" aria-modal="false" aria-label="AI assistant" inert={!open}>
+      <div ref={panelRef} className={`ask-panel ${open ? "open" : ""} ${snap ? "snap" : ""}`} role="dialog" aria-modal="false" aria-label="AI assistant" inert={!open}>
         <div className="ask-head">
           <span className="ask-avatar">{profile.initials}</span>
           <div>
             <p className="ask-title">{profile.name}'s AI</p>
             <p className="ask-sub">Journey, projects and availability</p>
           </div>
-          <button className="icon-btn" onClick={() => setOpen(false)} aria-label="Close assistant">
+          <button className="icon-btn" onClick={() => close()} aria-label="Close assistant">
             <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg>
           </button>
         </div>
 
-        <div className="ask-list" ref={listRef} data-lenis-prevent aria-live="polite">
+        <div className="ask-list" ref={listRef} data-lenis-prevent data-keep-scroll aria-live="polite">
           {messages.map((m, i) => (
             <div key={i} className={`msg ${m.role}`}>
               {m.role === "assistant" && <p className="msg-who">Assistant</p>}
-              <p className="msg-text">{m.content}</p>
+              <p className="msg-text">
+                {m.role === "assistant" ? <Message text={m.content} shown={m.shown} onInternal={(href) => close(() => navigate(href))} /> : m.content}
+              </p>
             </div>
           ))}
           {busy && (

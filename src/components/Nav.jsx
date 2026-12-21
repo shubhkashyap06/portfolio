@@ -5,14 +5,14 @@ import { WORLD_URL } from "../lib/world.js";
 import { SocialIcon } from "./Contact.jsx";
 
 const BIG = [
-  ["work", "Projects"],
+  ["/projects", "Projects"],
   ["about", "About"],
   ["contact", "Contact"],
 ];
 const SMALL = [
   ["skills", "Skills"],
   ["experience", "Experience"],
-  ["/projects", "All projects"],
+  ["work", "Featured work"],
 ];
 
 /** Text split into letters, so each one can fall on its own when the menu closes. */

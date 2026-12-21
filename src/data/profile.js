@@ -247,7 +247,7 @@ export const profile = {
   ],
 
   assistant: {
-    greeting: "Hi! Ask me anything about Shubh's projects, hackathons, EvoDoc or availability.",
-    suggestions: ["Is Shubh open to internships?", "What is Killswitch?", "Which hackathons has he done?", "What happened with EvoDoc?"],
+    greeting: "Hi! Ask me anything about Shubh: his projects, hackathons, skills, EvoDoc, or how to reach him.",
+    suggestions: ["Is Shubh open to internships?", "What is PanelKit?", "Which hackathons has he done?", "Give me his LinkedIn", "Why should we hire him?"],
   },
 };

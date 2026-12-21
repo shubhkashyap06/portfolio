@@ -71,7 +71,7 @@ export default function App() {
       <Nav theme={theme} onToggleTheme={toggleTheme} />
       <main id="main" tabIndex={-1} key={shown}>{page}</main>
       <FitCheck />
-      <Footer />
+      <Footer variant={shown.startsWith("/projects") ? "projects" : "home"} />
       <AskAI open={askOpen} setOpen={setAskOpen} />
     </div>
   );

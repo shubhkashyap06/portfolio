@@ -1040,3 +1040,41 @@ html { overflow-x: clip; }
 .menu.reset { transition: none !important; opacity: 0; }
 .menu.vanish { transform: translate(-30%, -4%) scale(0.18) !important; opacity: 0; transition: transform 0.45s var(--ease-io), opacity 0.4s 0.05s; transform-origin: 30% 0; }
 .menu.falling, .menu.falling .menu-big button, .menu.falling .menu-small, .menu.falling .menu-foot { transition-delay: 0s; }
+
+/* =====================================================================
+   PROJECT PAGES FOOTER — the error runner game
+   ===================================================================== */
+.runner { padding: clamp(28px, 4vw, 48px) 0 clamp(24px, 3vw, 36px); }
+.runner-stage { position: relative; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.runner-stage canvas { display: block; width: 100%; }
+.runner-bar { display: grid; grid-template-columns: 1fr auto 1fr minmax(260px, 30%); align-items: center; gap: 16px 32px; margin-top: 14px; font-size: 0.95rem; }
+.runner-bar a, .runner-top { color: #f2f2f0; text-decoration: none; font-weight: 500; }
+.runner-bar a:hover, .runner-top:hover { text-decoration: underline; text-underline-offset: 4px; }
+.runner-socials { display: flex; gap: 28px; }
+.runner-top { justify-self: end; }
+.runner-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1.5px solid #f2f2f0; padding: 14px 16px; font-family: var(--mono); font-size: 0.8rem; color: #c9c9c6; }
+.runner-box button { font-family: var(--mono); font-weight: 600; color: #f2f2f0; text-decoration: underline; text-underline-offset: 3px; font-size: 0.85rem; }
+.runner-box.over { border-color: #ff5a4e; }
+.runner-box.over button { color: #ff5a4e; }
+.runner-score b { color: #f2f2f0; margin-right: 10px; font-weight: 600; }
+.runner-score em { font-style: normal; color: #ff5a4e; margin-right: 12px; }
+@media (max-width: 899px) {
+  .runner-bar { grid-template-columns: 1fr 1fr; }
+  .runner-top { justify-self: start; }
+  .runner-box { grid-column: 1 / -1; order: -1; }
+}
+@media (max-width: 480px) {
+  .runner-bar { grid-template-columns: 1fr; font-size: 0.9rem; }
+  .runner-socials { gap: 20px; }
+}
+
+/* AI panel: links in answers, and the falling-letters close (a copy of the panel animates) */
+.msg-text { white-space: pre-line; }
+.msg.assistant .msg-text a { color: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.msg.assistant .msg-text a:hover { text-decoration-thickness: 2px; }
+.ask-panel.snap { transition: none !important; }
+.ask-panel.shattering { overflow: hidden; }
+.ask-panel.shattering * { background-color: transparent !important; border-color: transparent !important; box-shadow: none !important; transition: background-color 0.25s, border-color 0.25s, opacity 0.35s; }
+.ask-panel.shattering .ask-list { overflow: hidden !important; }
+.ask-panel.shattering.fading .fx, .ask-panel.shattering.fading svg, .ask-panel.shattering.fading input { opacity: 0; }
+.ask-panel.shattering.vanish { transform: scale(0.2) !important; opacity: 0 !important; transition: transform 0.45s var(--ease-io), opacity 0.4s 0.05s !important; transform-origin: 85% 100%; }

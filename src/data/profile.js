@@ -10,6 +10,7 @@ export const profile = {
   initials: "SK",
   role: "Student developer & co-founder",
   location: "Chennai, India",
+  relocate: true, // the Ask AI chat tells people you're open to relocating
   timezone: "Asia/Kolkata",
   status: "Open to internships, hackathon teams and open-source work",
   email: "kashyapshubh61@gmail.com",
@@ -22,7 +23,7 @@ export const profile = {
   ],
 
   startedCoding: { when: "8th class" },
-  education: { degree: "B.Tech, Computer Science and Engineering", school: "SRM Institute of Science and Technology, Kattankulathur", entrance: "SRMJEEE rank 800 out of 1 lakh+ students across India" },
+  education: { degree: "B.Tech, Computer Science and Engineering", school: "SRM Institute of Science and Technology, Kattankulathur", entrance: "SRMJEEE rank 800 out of 1 lakh+ students across India", cgpa: "9.8" },
 
   // The big first screen: title in two lines, wrapped in < ... />, plus the two corner tags
   heroTitle: ["SOFTWARE", "ENGINEER"],

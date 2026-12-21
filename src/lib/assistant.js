@@ -81,7 +81,7 @@ const say = {
   projects: () => `${first}'s projects:\n${p.projects.map((x) => `· [${x.title}](/projects/${x.slug}): ${x.tagline}`).join("\n")}\nSee them all on the [projects page](/projects).`,
   hackathons: () => `${first} has done ${p.hackathons.length} hackathons:\n${p.hackathons.map((h) => `· ${h.name} (${h.when}): ${h.result}`).join("\n")}\nBest finish: Top 4 at HackTrax 2.0.`,
   skills: () => p.skills.map((g) => `**${g.group}:** ${list(g.items)}`).join("\n"),
-  education: () => `${first} is studying ${p.education.degree} at ${p.education.school}, Chennai (2025 – present). He got in with ${p.education.entrance}.`,
+  education: () => `${first} is studying ${p.education.degree} at ${p.education.school}, Chennai (2025 – present), with a CGPA of ${p.education.cgpa}. He got in with ${p.education.entrance}.`,
   experience: () => p.experience.map((e) => `· ${e.when}: ${e.title}, ${e.org}`).join("\n"),
   about: () => `${p.name} is an AI engineer and full-stack developer studying CSE at SRM Kattankulathur, Chennai. He wrote his first line of code in 8th class, was co-founder and CTO of EvoDoc, and builds products people actually use, like [PanelKit](/projects/panelkit), now running at a school in Patna. He's ${p.status.toLowerCase()}.`,
 };
@@ -125,6 +125,8 @@ function knownAnswer(question) {
   // two topics in one question: answer both
   const named = Object.keys(TOPICS).filter((k) => has(...TOPICS[k]));
   if (named.length === 2 && q.includes(" and ")) return named.map((k) => say[k]()).join("\n\n");
+
+  if (has("relocat", "relocate", "move to", "shift to", "willing to move")) return `${p.relocate ? `Yes, ${first} is open to relocating.` : `Ask ${first} about relocating.`} He's based in ${p.location} right now. Reach him at ${mail}.`;
 
   // links and contact
   if (has("linkedin", "linked in")) return `Here's ${first}'s LinkedIn: [${host(li)}](${li})`;
@@ -171,7 +173,7 @@ function knownAnswer(question) {
   if (has("available", "availability", "hire", "hiring", "open to", "looking", "job", "jobs", "role", "roles", "opportunit", "freelance", "join", "internships", "internship", "intern"))
     return `Yes: ${first} is ${p.status.toLowerCase()}. Reach him at ${mail} or on [LinkedIn](${li}).`;
 
-  if (has("cgpa", "gpa", "marks", "grades", "percentage")) return `His grades aren't listed on the site. The one grade here: an O (Outstanding) in the AICTE–EduSkills Gen AI internship. Ask him at ${mail}.`;
+  if (has("cgpa", "gpa", "marks", "grades", "grade", "percentage", "academics", "topper")) return `${first}'s CGPA is **${p.education.cgpa}** in B.Tech CSE at SRM Kattankulathur. He also got in with ${p.education.entrance}, and finished his Gen AI internship with an O (Outstanding) grade.`;
   if (has("rank", "srmjee", "srmjeee", "entrance")) return `${first} got into SRM with **${p.education.entrance}**.`;
   if (has("experience", "timeline", "career", "background")) return say.experience();
   if (has("best project", "favourite project", "favorite project") || (/\b(best|biggest|favou?rite|top|strongest)\b/.test(q) && has("project")))
@@ -185,7 +187,7 @@ function knownAnswer(question) {
   if (has("study", "studies", "studying", "college", "university", "degree", "srm", "srmist", "student", "education", "btech", "b.tech", "cse", "year", "semester")) return say.education();
   if (has("now", "currently", "these days")) return `Right now ${first} is studying ${p.education.degree} at SRM Kattankulathur and building his own projects. He's ${p.status.toLowerCase()}.`;
   if (has("projects", "project", "portfolio")) return say.projects();
-  if (/\b(he|shubh) (in|from) (chennai|india)\b/.test(q) || has("where", "location", "based", "live", "lives", "city", "remote", "relocat")) return `${first} is based in ${p.location}. For remote work or relocation, email ${mail}.`;
+  if (/\b(he|shubh) (in|from) (chennai|india)\b/.test(q) || has("where", "location", "based", "live", "lives", "city", "remote", "relocat")) return `${first} is based in ${p.location}. ${p.relocate ? "He's open to relocating. " : ""}Reach him at ${mail}.`;
   if (has("age", "old", "birthday", "born", "salary", "married", "girlfriend")) return `That's not something I have. For anything personal, ask ${first} directly at ${mail}.`;
   if (/\b(who|about|introduce|summari[sz]e|summary|describe)\b/.test(q) && (has("shubh", "him", "he", "yourself", "summary") || words <= 3)) return say.about();
   return null;

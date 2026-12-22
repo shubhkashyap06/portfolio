@@ -1,78 +1,125 @@
-# Shubh Kashyap — portfolio
+<div align="center">
 
-My portfolio: a React + Vite site, kept short on purpose, with a race through my story.
+<img src="docs/hero.jpg" alt="Home page: the title SOFTWARE ENGINEER over a faint wall of code, with a black and white photo of Shubh" width="100%">
 
-- **Intro**: a big `< FULL-STACK DEVELOPER />` title over faint code. As you scroll, the title rises away and my photo flips edge-on and lands in the **About** layout ("Hi, I'm Shubh."). On phones the same content is shown without the pinned scroll.
-- **Tech Stack**: three staggered columns of chips; the strongest tools are highlighted
-- **Selected work**: Killswitch, PanelKit and TaskOrbit on a MacBook mockup (PanelKit with its demo video), each with its own page at `/projects/<slug>`
-- **Experience**: a wavy timeline that draws itself (EvoDoc, HackTrax 2.0, the Gen AI internship, Confluence 1.0, SRM), with all hackathon results underneath
-- **Let's talk**: email with a copy button, socials, and a form that prepares an email
-- **Ask your AI how I'd fit**: one click sends an honest question about me to ChatGPT or Claude
-- **World of Shubh** (`/journey/index.html`): race me over four laps while I tell my story in anime-style dialogue, one chapter per lap: where it started, SRM and hackathons, EvoDoc, and what I'm building now. The scenery changes every lap (hometown, SRM campus, startup city at night, coast road at sunset). It's its own page, linked from the menu, the About block and the footer.
-- A side menu, light/dark mode (charcoal by default), an **Ask AI** assistant and an animated footer scene
+# Shubh Kashyap
 
-No game library: the race is plain canvas in one file, and its code only loads when someone opens it.
+**AI engineer & full-stack developer · B.Tech CSE at SRM Kattankulathur**
 
-## Run it
+My portfolio, built from scratch. You can read it, question it, or race me through it.
+
+![React](https://img.shields.io/badge/React_19-1a1a1a?style=flat-square&logo=react)
+![Vite](https://img.shields.io/badge/Vite-1a1a1a?style=flat-square&logo=vite)
+![Canvas](https://img.shields.io/badge/HTML_Canvas-1a1a1a?style=flat-square&logo=html5)
+![Vercel](https://img.shields.io/badge/Vercel-1a1a1a?style=flat-square&logo=vercel)
+
+[LinkedIn](https://www.linkedin.com/in/shubhk340/) · [Email](mailto:kashyapshubh61@gmail.com) · [GitHub](https://github.com/shubhkashyap06)
+
+</div>
+
+## 🏁 Race me through my story
+
+A four-lap race against me, written in plain canvas with no game engine. Each lap is one chapter, told in anime-style dialogue while we drive.
+
+| Lap 1 · Where it started | Lap 2 · SRM & hackathons |
+| :---: | :---: |
+| <img src="docs/race-1.jpg" alt="Lap 1: a green hometown road in the morning"> | <img src="docs/race-2.jpg" alt="Lap 2: the SRM campus in the afternoon"> |
+| **Lap 3 · EvoDoc** | **Lap 4 · Building now** |
+| <img src="docs/race-3.jpg" alt="Lap 3: a startup city at night"> | <img src="docs/race-4.jpg" alt="Lap 4: a coast road at sunset"> |
+
+## 🚀 Featured projects
+
+| Project | What it does | Links |
+| --- | --- | --- |
+| **PanelKit** | A headless CMS for any website: click anything on your live site, edit, publish. In production at a school in Patna. | [Live](https://panelkit-one.vercel.app/) · [Code](https://github.com/shubhkashyap06/Panel-Kit) |
+| **Killswitch** | Freezes a DeFi vault before an exploit can drain it. | [Code](https://github.com/shubhkashyap06/killswitch) |
+| **TaskOrbit** | A Kanban workspace with realtime team updates, a calendar and weekly reviews. | [Live](https://task-orbit-one.vercel.app) · [Code](https://github.com/shubhkashyap06/TASK-ORBIT) |
+
+<img src="docs/work.jpg" alt="Projects shown on a MacBook mockup, playing the PanelKit demo" width="100%">
+
+## 💬 A chat that can't make things up
+
+**Ask AI** answers questions about me using only what's on this site. There's no AI service, API key or server behind it: it's a small search engine (BM25) that runs in your browser, understands synonyms and fixes typos. If it doesn't know, it says so.
+
+<img src="docs/ask-ai.jpg" alt="The Ask AI chat answering a misspelled question about hackathons" width="560">
+
+## ✨ Small things worth noticing
+
+- The photo flips once as you scroll and lands exactly in the About section
+- The loading screen drops my surname and flies my first name into the menu bar
+- Close the menu or the chat and every letter falls off the screen
+- The project pages end in a runner game where you jump over `404`, `NaN` and merge conflicts
+- Dark and light themes, tuned for phones, and it respects "reduce motion"
+
+## 🛠 Run it locally
 
 ```bash
+git clone https://github.com/shubhkashyap06/portfolio.git
+cd portfolio
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # production build in dist/
+npm run dev      # http://localhost:5173
 ```
 
-## Edit the content
+To deploy, import the repo on [Vercel](https://vercel.com/new). It needs no settings or environment variables.
 
-| What | Where |
+<details>
+<summary><b>Editing the content</b></summary>
+
+<br>
+
+| To change | Open |
 | --- | --- |
-| Everything on the site and everything the AI knows | `src/data/profile.js` |
-| The race's story lines, roadside boards and links | `CONFIG`, `CHAPTERS`, `STOPS` and `LINES` at the top of the script in `public/journey/index.html` |
-| Colours and fonts | tokens at the top of `src/styles/global.css` |
-| Footer scene copy | `CONFIG` in `src/components/scene/shubh-footer.js` |
+| Text, projects, experience, links | `src/data/profile.js` |
+| Extra chat answers | `src/data/knowledge.js` |
+| The race's story and boards | `CHAPTERS`, `STOPS` and `LINES` in `public/journey/index.html` |
+| Colours and fonts | top of `src/styles/global.css` |
+| Footer scene text | `CONFIG` in `src/components/scene/shubh-footer.js` |
+| Photo | `public/me.jpg` and `public/me.webp` |
+| Résumé | add `public/resume.pdf`, then set `resume: "/resume.pdf"` in `profile.js` |
+| Demo videos | see `public/videos/README.txt` |
 
-Optional extras in `profile.js`:
+</details>
 
-- **Photo**: `public/me.jpg` and `public/me.webp` (square, black and white). Replace both to change it.
-- **Résumé**: put `resume.pdf` in `public/` and set `resume: "/resume.pdf"`. The Résumé link appears on its own.
-- **Demo videos**: see `public/videos/README.txt`. Or set `youtube: "VIDEO_ID"` on a project.
-- **Live link**: set `live` on a project. Without one, its buttons point to the GitHub repo.
+<details>
+<summary><b>Project structure</b></summary>
 
-## Deploy on Vercel (free)
+<br>
 
-1. Import this repo at vercel.com → **Add New Project**. Vercel detects Vite on its own.
-2. Deploy. Add a custom domain under **Settings → Domains** if you like.
+```
+src/
+├─ data/          profile.js (all content), knowledge.js (chat answers)
+├─ pages/         Home, ProjectsPage, ProjectPage
+├─ components/    Hero, Skills, MacScreen, Experience, Contact, AskAI, ErrorRunner…
+├─ lib/           assistant.js + retrieve.js (chat), shatter.js (falling letters)
+├─ hooks/         smooth scroll, theme, in-view, typewriter
+└─ styles/        global.css
+public/
+├─ journey/       the race, one self-contained file
+└─ videos/        project demos
+```
 
-`vercel.json` sends every route to the React app except `/journey/*`, so deep links like `/projects/killswitch` work and the race is served as its own page at `/journey/index.html`.
+</details>
 
-### The Ask AI chat
+<details>
+<summary><b>Race controls</b></summary>
 
-No AI service, key or cost: it's retrieval over your own content, running in the visitor's browser. Common questions get direct answers from `profile.js`; anything else is searched (BM25, with synonyms and spelling correction) across `src/data/knowledge.js` and every project story, hackathon and journey entry. If nothing matches well, it says so and points to your email.
+<br>
 
-To teach it something new, add an entry to `src/data/knowledge.js`: a few ways to ask, and the answer.
+| | Laptop | Phone |
+| --- | --- | --- |
+| Steer | ← → or A D | hold ◀ ▶ |
+| Accelerate | ↑ or W | automatic |
+| Brake | ↓ or S | BRAKE |
+| Skip a line | Enter | tap the speech box |
+| Autopilot | C | Autopilot button |
+| Exit | Esc | Back to portfolio |
 
-## What's where
+</details>
 
-| File | What it does |
-| --- | --- |
-| `src/data/profile.js` | All the content |
-| `src/pages/Home.jsx` | Section order on the home page |
-| `src/components/Hero.jsx` | Intro title and the scroll scene where the photo flips into About |
-| `src/components/Skills.jsx` | Tech Stack columns |
-| `src/components/Experience.jsx` | Wavy experience timeline and hackathon results |
-| `src/components/Contact.jsx` | "Let's talk." |
-| `src/components/Nav.jsx` | Top pill and side menu |
-| `src/components/MacScreen.jsx` | MacBook mockup with a dock of projects |
-| `src/pages/ProjectPage.jsx`, `ProjectsPage.jsx` | Project pages |
-| `src/components/AskAI.jsx`, `src/lib/assistant.js`, `src/lib/retrieve.js`, `src/data/knowledge.js` | The Ask AI chat: panel, answers, search, your extra Q&As |
-| `src/components/FitCheck.jsx` | "Ask your AI how I'd fit" (ChatGPT and Claude buttons) |
-| `public/journey/index.html` | The race (one self-contained file) |
-| `src/hooks/index.js` | Smooth scroll (Lenis), in-view, scroll progress, theme, clock, typewriter |
+---
 
-Motion respects the visitor's "reduce motion" setting. On touch screens the hover-only effects are switched off, so phones only run what they need.
+<div align="center">
 
-## Race controls
+Open to internships, hackathon teams and open-source work. **[Say hello →](mailto:kashyapshubh61@gmail.com)**
 
-- Laptop: ↑ or W to accelerate, ↓ or S to brake, ← → or A D to steer, Enter skips a line of dialogue, C toggles autopilot, Esc goes back to the portfolio
-- Phone: hold ◀ ▶ to steer (the car accelerates by itself), BRAKE to slow down, tap the speech box to skip a line
-- "Autopilot" drives the whole race; steer at any time to take over
-- Shubh's car stays with you at any speed, so the story never runs ahead of you. Crashing slows you down but never counts as a lap.
+</div>
